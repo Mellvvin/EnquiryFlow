@@ -1,0 +1,191 @@
+/* ==========================================
+   APP SIDEBAR COMPONENT STYLES
+========================================== */
+
+/* Sidebar layout */
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    background: #172238;
+    color: white;
+}
+
+/* Workspace branding */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 48px 7px;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #4778e8;
+    font-size: 19px;
+}
+
+/* Sidebar section labels */
+
+.workspace-label {
+    margin: 0 0 14px 10px;
+    color: #8490a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Navigation links */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #aeb9ca;
+    text-align: left;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #293957;
+    color: white;
+}
+
+.nav-link.active {
+    border-left: 3px solid #6b9aff;
+}
+
+.nav-link:hover {
+    transform: translateX(3px);
+}
+
+.nav-link>span:first-child {
+    width: 17px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.nav-count {
+    margin-left: auto;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: #354766;
+    font-size: 11px;
+}
+
+/* Bottom sidebar area */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* Demo user profile */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 22px;
+    padding: 20px 5px 0;
+    border-top: 1px solid #34415a;
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dbe7ff;
+    color: #3156a2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.profile strong,
+.profile small {
+    display: block;
+}
+
+.profile strong {
+    font-size: 12px;
+}
+
+.profile small {
+    margin-top: 4px;
+    color: #aeb9ca;
+    font-size: 10px;
+}
+
+/* Responsive sidebar */
+
+@media (max-width: 760px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        margin: 0 auto 40px;
+    }
+
+    .brand>span,
+    .workspace-label,
+    .nav-link:not(.active) {
+        font-size: 0;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .nav-link>span:first-child {
+        font-size: 17px;
+    }
+
+    .nav-count,
+    .sidebar-bottom .profile>div:not(.profile-avatar) {
+        display: none;
+    }
+
+    .profile {
+        justify-content: center;
+    }
+}
+
+/* ==========================================
+   END APP SIDEBAR COMPONENT STYLES
+========================================== */

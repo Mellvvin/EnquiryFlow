@@ -1,0 +1,55 @@
+/* ==========================================
+   APP HEADER COMPONENT STYLES
+========================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 23px;
+    border-bottom: 1px solid #e9ebf1;
+}
+
+.breadcrumb {
+    margin-bottom: 8px;
+    color: #8a94a6;
+    font-size: 11px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.demo-label {
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: #eaf0ff;
+    color: #4769ae;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 0.6px;
+}
+
+.top-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dbe7ff;
+    color: #3156a2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   END APP HEADER COMPONENT STYLES
+========================================== */

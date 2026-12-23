@@ -1,0 +1,306 @@
+/* ==========================================
+   DASHBOARD VIEW COMPONENT STYLES
+========================================== */
+
+/* Welcome section */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0 25px;
+}
+
+.welcome-section h2 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    letter-spacing: -0.4px;
+}
+
+.welcome-section p,
+.panel-header p {
+    margin: 0;
+    color: #8992a3;
+    font-size: 12px;
+}
+
+/* Dashboard metric cards */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    padding: 19px;
+    border: 1px solid #e9ebf1;
+    border-radius: 9px;
+    background: white;
+    animation: dashboardMetricEntrance 0.6s ease-out both;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.metric-card:nth-child(1) {
+    animation-delay: 0.08s;
+}
+
+.metric-card:nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.metric-card:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+.metric-card:nth-child(4) {
+    animation-delay: 0.32s;
+}
+
+@keyframes dashboardMetricEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: #d5def2;
+    box-shadow: 0 10px 30px rgba(34, 52, 88, 0.07);
+}
+
+.metric-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #737e91;
+    font-size: 11px;
+}
+
+.metric-heading span {
+    color: #6586d7;
+    font-size: 16px;
+}
+
+.metric-value {
+    margin: 13px 0 7px;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.metric-note {
+    color: #8b94a5;
+    font-size: 10px;
+}
+
+.positive {
+    color: #15996b;
+}
+
+.warning {
+    color: #d58b20;
+}
+
+/* Dashboard panels */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.panel-header h3 {
+    margin: 0 0 7px;
+    font-size: 14px;
+}
+
+/* Pipeline summary */
+
+.pipeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.pipeline-row,
+.pipeline-info {
+    display: flex;
+    align-items: center;
+}
+
+.pipeline-row {
+    justify-content: space-between;
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.pipeline-row:hover {
+    transform: translateX(5px);
+}
+
+.pipeline-info {
+    gap: 10px;
+    color: #5f6a7d;
+}
+
+.pipeline-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.pipeline-row strong {
+    font-size: 12px;
+}
+
+.dot-new {
+    background: #64748b;
+}
+
+.dot-contacted {
+    background: #3b82f6;
+}
+
+.dot-qualified {
+    background: #8b5cf6;
+}
+
+.dot-proposal {
+    background: #f59e0b;
+}
+
+.dot-converted {
+    background: #10b981;
+}
+
+/* Follow-up activity panel */
+
+.attention-count {
+    padding: 6px 8px;
+    border-radius: 5px;
+    background: #fff5e7;
+    color: #c17c1d;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 19px;
+}
+
+.activity-icon {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-weight: 700;
+    transition: transform 0.25s ease;
+}
+
+.activity-item:hover .activity-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.overdue {
+    background: #fff0ef;
+    color: #d65b55;
+}
+
+.upcoming {
+    background: #edf3ff;
+    color: #4675d6;
+}
+
+.activity-item strong,
+.activity-item small,
+.activity-time {
+    display: block;
+}
+
+.activity-item strong {
+    margin-bottom: 5px;
+    font-size: 10px;
+}
+
+.activity-item small {
+    margin-bottom: 5px;
+    color: #8490a2;
+    font-size: 9px;
+}
+
+.activity-time {
+    color: #d58b20;
+    font-size: 9px;
+}
+
+/* Recent enquiries panel */
+
+.enquiries-panel {
+    margin-bottom: 20px;
+}
+
+/* Dashboard responsive layout */
+
+@media (max-width: 1050px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .metric-card {
+        padding: 13px;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+    }
+
+    .welcome-section h2 {
+        font-size: 16px;
+    }
+
+    .welcome-section p {
+        line-height: 1.5;
+    }
+}
+
+/* ==========================================
+   END DASHBOARD VIEW COMPONENT STYLES
+========================================== */

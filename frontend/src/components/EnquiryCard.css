@@ -1,0 +1,143 @@
+/* Pipeline enquiry card */
+
+.pipeline-lead-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: grab;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.pipeline-lead-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07);
+    transform: translateY(-2px);
+}
+
+.pipeline-lead-card:active {
+    cursor: grabbing;
+}
+
+.pipeline-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 13px;
+}
+
+.pipeline-lead-card>strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #1f2937;
+}
+
+.pipeline-lead-card>small {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.pipeline-lead-card>span {
+    display: block;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.drag-indicator {
+    color: #9ca3af;
+    font-size: 19px;
+    cursor: grab;
+}
+
+.pipeline-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 14px;
+    padding-top: 11px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Loading skeleton */
+
+.skeleton-card {
+    cursor: default;
+    pointer-events: none;
+}
+
+.skeleton-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #e5e7eb;
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(90deg,
+            #eef0f3 25%,
+            #f8fafc 50%,
+            #eef0f3 75%);
+    background-size: 200% 100%;
+    animation: enquirySkeletonShimmer 1.5s infinite linear;
+    border-radius: 6px;
+}
+
+.skeleton-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.skeleton-drag {
+    width: 20px;
+    height: 18px;
+}
+
+.skeleton-line {
+    height: 10px;
+    margin-bottom: 10px;
+}
+
+.skeleton-name {
+    width: 65%;
+    height: 13px;
+}
+
+.skeleton-company {
+    width: 85%;
+}
+
+.skeleton-service {
+    width: 50%;
+}
+
+.skeleton-footer {
+    width: 35%;
+    height: 9px;
+    margin-bottom: 0;
+}
+
+@keyframes enquirySkeletonShimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer {
+        animation: none;
+    }
+}
