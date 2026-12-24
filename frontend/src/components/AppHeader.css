@@ -1,55 +1,57 @@
 /* ==========================================
-   APP HEADER COMPONENT STYLES
+   APP HEADER - WORKSPACE TOP BAR
 ========================================== */
 
 .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 23px;
-    border-bottom: 1px solid #e9ebf1;
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid rgba(222, 229, 240, .9);
 }
-
+.topbar-heading { display: flex; align-items: center; gap: 13px; min-width: 0; }
 .breadcrumb {
-    margin-bottom: 8px;
-    color: #8a94a6;
-    font-size: 11px;
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 5px; color: #8995aa; font-size: 11px; font-weight: 500;
 }
-
+.breadcrumb span { color: #a0aabc; }
 .topbar h1 {
-    margin: 0;
-    font-size: 23px;
-    letter-spacing: -0.5px;
+  margin: 0; color: #18243a;
+  font: 800 25px "Manrope", "DM Sans", sans-serif;
+  letter-spacing: -.9px;
 }
-
-.topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-}
-
+.topbar-actions { display: flex; align-items: center; gap: 15px; }
 .demo-label {
-    padding: 7px 10px;
-    border-radius: 5px;
-    background: #eaf0ff;
-    color: #4769ae;
-    font-size: 9px;
-    font-weight: 750;
-    letter-spacing: 0.6px;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 11px; border: 1px solid #dce5ff; border-radius: 30px;
+  color: #5269cb; background: linear-gradient(110deg, #f0f3ff, #f7f5ff);
+  font-size: 9px; font-weight: 800; letter-spacing: 1px;
 }
-
-.top-avatar {
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #dbe7ff;
-    color: #3156a2;
-    font-size: 11px;
-    font-weight: 700;
+.demo-label span { width: 6px; height: 6px; border-radius: 50%; background: #26bd8d; box-shadow: 0 0 0 4px rgba(38,189,141,.1); }
+.top-icon-button {
+  position: relative; width: 37px; height: 37px; display: grid; place-items: center;
+  border: 1px solid #e7ebf3; border-radius: 12px; color: #6e7b92; background: #fff;
+  cursor: pointer; transition: .2s ease;
 }
+.top-icon-button:hover { color: var(--blue); border-color: #cfd8ff; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.top-icon-button i { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border: 1px solid white; border-radius: 50%; background: #ed7182; }
+.top-avatar { width: 38px; height: 38px; border-radius: 13px; font-size: 11px; }
+.mobile-menu-button { display: none; }
 
-/* ==========================================
-   END APP HEADER COMPONENT STYLES
-========================================== */
+@media (max-width: 900px) {
+  .mobile-menu-button {
+    width: 39px; height: 39px; display: grid; place-items: center;
+    border: 1px solid #e5eaf3; border-radius: 12px; color: #53617b; background: #fff;
+    cursor: pointer; box-shadow: 0 3px 10px rgba(25,42,75,.04);
+  }
+}
+@media (max-width: 560px) {
+  .topbar { min-height: 64px; padding-bottom: 15px; }
+  .topbar h1 { font-size: 21px; }
+  .demo-label { display: none; }
+  .topbar-actions { gap: 9px; }
+  .top-icon-button { width: 35px; height: 35px; }
+  .top-avatar { width: 35px; height: 35px; }
+}

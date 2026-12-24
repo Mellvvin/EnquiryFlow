@@ -1,485 +1,160 @@
 /* ==========================================
-   ENQUIRYFLOW - GLOBAL APPLICATION STYLES
-
-   This file contains styles shared across
-   the application.
-
-   Individual components and screens keep
-   their own styles in separate CSS files.
+   ENQUIRYFLOW APPLICATION SHELL
+   Shared layout, surfaces, actions and modal
+   styling. Component-specific styles live
+   beside their React components.
 ========================================== */
-
-
-/* ==========================================
-   1. GLOBAL RESET AND APPLICATION FOUNDATION
-========================================== */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
 
 .app-layout {
   min-height: 100vh;
   display: flex;
-  background: #f7f8fc;
-  color: #172033;
+  color: var(--ink);
 }
-
-
-/* ==========================================
-   2. MAIN WORKSPACE LAYOUT
-========================================== */
-
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 28px 38px;
-  animation: dashboardEntrance 0.65s ease-out both;
+  padding: 27px clamp(18px, 3.2vw, 48px) 22px;
+  animation: workspace-arrive .55s cubic-bezier(.2,.8,.2,1) both;
 }
-
-@keyframes dashboardEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes workspace-arrive {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-
-/* ==========================================
-   3. SHARED BUTTON STYLES
-========================================== */
-
-/* Primary action button */
+.sidebar-scrim { display: none; }
 
 .primary-button {
-  padding: 11px 17px;
-  border: 0;
-  border-radius: 7px;
-  background: #426fe1;
-  color: white;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(115deg, #5c76f4, #765ee7);
+  box-shadow: 0 7px 18px rgba(82,111,240,.22), inset 0 1px 0 rgba(255,255,255,.2);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 700;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
-
-.primary-button:hover {
-  transform: translateY(-2px);
-  background: #315bc5;
-  box-shadow: 0 6px 16px rgba(66, 111, 225, 0.25);
-}
-
-.primary-button:active {
-  transform: scale(0.97);
-}
-
-/* Secondary text button */
-
+.primary-button:hover { transform: translateY(-2px); filter: saturate(1.12); box-shadow: 0 11px 24px rgba(82,111,240,.3); }
+.primary-button:active { transform: translateY(1px) scale(.98); box-shadow: 0 3px 8px rgba(82,111,240,.2); }
+.primary-button:disabled { opacity: .65; cursor: wait; transform: none; }
 .text-button {
-  border: 0;
-  background: transparent;
-  color: #426fe1;
-  font-size: 10px;
-  font-weight: 650;
-  cursor: pointer;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 0; border: 0; color: #596fe0; background: transparent;
+  font-size: 11px; font-weight: 700; cursor: pointer; transition: gap .2s ease, color .2s ease;
 }
-
-
-/* ==========================================
-   4. SHARED PANEL AND CARD STYLES
-========================================== */
+.text-button:hover { gap: 9px; color: #344bc8; }
+.secondary-button {
+  min-height: 40px; padding: 0 16px; border: 1px solid #e1e7f0;
+  border-radius: 11px; color: #59677f; background: #fff;
+  font-size: 12px; font-weight: 650; cursor: pointer; transition: .2s ease;
+}
+.secondary-button:hover { border-color: #cbd5e7; background: #f7f9fd; transform: translateY(-1px); }
 
 .panel {
-  min-width: 0;
-  padding: 21px;
-  border: 1px solid #e9ebf1;
-  border-radius: 9px;
-  background: white;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  min-width: 0; padding: clamp(17px, 2vw, 24px);
+  border: 1px solid rgba(226,232,242,.9); border-radius: 18px;
+  background: rgba(255,255,255,.92); box-shadow: var(--shadow-sm);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-
-.panel:hover {
-  transform: translateY(-3px);
-  border-color: #d5def2;
-  box-shadow: 0 10px 30px rgba(34, 52, 88, 0.07);
-}
-
-
-/* ==========================================
-   5. SHARED CONTACT AVATAR
-   Used by enquiry and pipeline components.
-========================================== */
-
+.panel:hover { border-color: #dce3f4; box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .contact-avatar {
-  flex-shrink: 0;
+  width: 37px; height: 37px; display: grid; place-items: center; flex: 0 0 auto;
+  border: 2px solid white; border-radius: 13px; color: #fff;
+  background: linear-gradient(145deg, #27b8c7, #6175eb);
+  box-shadow: 0 5px 12px rgba(51,125,199,.18);
+  font-size: 10px; font-weight: 800;
 }
-
-
-/* ==========================================
-   6. SHARED FORM INPUT STYLES
-   Used by EnquiryForm, EnquiriesView and
-   the enquiry status editor.
-========================================== */
-
-.enquiry-controls input,
-.enquiry-controls select,
-.form-grid input,
-.form-grid select,
-.form-grid textarea,
+.enquiry-controls input, .enquiry-controls select,
+.form-grid input, .form-grid select, .form-grid textarea,
 .status-editor select {
-  width: 100%;
-  min-width: 0;
-  padding: 10px 11px;
-  border: 1px solid #dfe4ed;
-  border-radius: 7px;
-  outline: none;
-  background: white;
-  color: #263248;
-  font: inherit;
-  font-size: 11px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  width: 100%; min-width: 0; min-height: 42px; padding: 10px 12px;
+  border: 1px solid #e0e6f0; border-radius: 11px; outline: none;
+  color: #28364e; background: #fbfcff; font-size: 12px;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
-
-.enquiry-controls input:focus,
-.enquiry-controls select:focus,
-.form-grid input:focus,
-.form-grid select:focus,
-.form-grid textarea:focus,
+.enquiry-controls input:focus, .enquiry-controls select:focus,
+.form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus,
 .status-editor select:focus {
-  border-color: #6287e4;
-  box-shadow: 0 0 0 3px rgba(66, 111, 225, 0.1);
+  border-color: #8295f5; background: #fff; box-shadow: 0 0 0 4px rgba(82,111,240,.1);
 }
-
-
-/* ==========================================
-   7. SHARED EMPTY STATE
-   Used for loading, errors and empty results.
-========================================== */
-
 .empty-state {
-  padding: 45px 15px;
-  color: #8992a3;
-  text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 9px; min-height: 245px; padding: 34px 18px; color: var(--muted); text-align: center;
 }
+.empty-state > div:first-child { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 18px; color: #6078e9; background: #eef1ff; }
+.empty-state strong { color: #263550; font: 800 15px "Manrope", sans-serif; }
+.empty-state p { max-width: 390px; margin: 0 0 8px; color: #8490a4; font-size: 12px; line-height: 1.6; }
+.retry-button { min-width: 142px; }
 
-.empty-state>div {
-  margin-bottom: 10px;
-  font-size: 32px;
-}
+/* Shared empty / loading / error states */
+.status-badge { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 30px; font-size: 10px; font-weight: 750; }
+.status-badge.new { color: #4866d7; background: #edf1ff; }
+.status-badge.contacted { color: #7957c8; background: #f2edff; }
+.status-badge.qualified { color: #128b67; background: #e7f8f1; }
+.status-badge.proposal { color: #b77922; background: #fff4e4; }
+.status-badge.converted { color: #13845f; background: #e3f7ef; }
 
-.empty-state strong {
-  color: #344054;
-  font-size: 13px;
-}
-
-.empty-state p {
-  font-size: 11px;
-}
-
-
-/* ==========================================
-   8. MODAL FOUNDATION
-   Shared by EnquiryForm and EnquiryDetails.
-========================================== */
-
+/* Modal foundations */
 .modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(15, 25, 43, 0.55);
-  backdrop-filter: blur(5px);
-  animation: backdropIn 0.2s ease both;
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 18px; background: rgba(12,21,40,.58); backdrop-filter: blur(9px);
+  animation: fade-in .2s ease both;
 }
-
-@keyframes backdropIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.enquiry-modal, .details-modal {
+  width: min(100%, 690px); max-height: min(91vh, 900px); overflow: auto;
+  padding: clamp(20px, 3vw, 30px); border: 1px solid rgba(255,255,255,.65);
+  border-radius: 22px; background: #fff; box-shadow: var(--shadow-lg);
+  animation: modal-rise .32s cubic-bezier(.18,.8,.25,1) both;
 }
-
-.enquiry-modal,
-.details-modal {
-  width: min(100%, 650px);
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 27px;
-  border-radius: 15px;
-  background: white;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
-  animation: modalIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.details-modal { width: min(100%, 540px); }
+@keyframes modal-rise {
+  from { opacity: 0; transform: translateY(22px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
-.details-modal {
-  width: min(100%, 500px);
-}
-
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-
-/* ==========================================
-   9. SHARED MODAL HEADER
-========================================== */
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 23px;
-}
-
-.modal-eyebrow {
-  color: #4771cf;
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 1.3px;
-}
-
-.modal-header h2 {
-  margin: 7px 0;
-  font-size: 21px;
-}
-
-.modal-header p {
-  margin: 0;
-  color: #8992a3;
-  font-size: 11px;
-}
-
-/* Modal close button */
-
+.modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+.modal-eyebrow { color: #6275df; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.modal-header h2 { margin: 7px 0 5px; color: #1b2941; font: 800 23px "Manrope", sans-serif; letter-spacing: -.6px; }
+.modal-header p { margin: 0; color: #8390a5; font-size: 12px; }
 .close-button {
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 7px;
-  background: #f1f3f7;
-  color: #526075;
-  font-size: 22px;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  width: 37px; height: 37px; display: grid; place-items: center; flex: 0 0 auto;
+  border: 1px solid #e8edf4; border-radius: 12px; color: #69778d; background: #f8faff;
+  font-size: 22px; cursor: pointer; transition: .2s ease;
 }
+.close-button:hover { color: #d65b70; background: #fff1f3; transform: rotate(90deg); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #edf0f5; }
+.details-list { display: grid; gap: 0; margin: 10px 0 20px; }
+.details-list > div { display: flex; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid #edf1f6; }
+.details-list span { color: #8b97aa; font-size: 11px; }
+.details-list strong { max-width: 65%; overflow-wrap: anywhere; color: #34435c; text-align: right; font-size: 12px; }
+.status-editor { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; color: #66738a; font-size: 11px; font-weight: 700; }
+.status-editor select { width: 100%; }
+.page-placeholder { padding: 36px 0; }
+.page-placeholder h2 { margin: 0 0 8px; font: 800 23px "Manrope", sans-serif; }
+.page-placeholder p { margin: 0; color: #8290a5; font-size: 13px; line-height: 1.6; }
+.coming-soon { display: inline-flex; margin-top: 19px; padding: 8px 11px; border-radius: 30px; color: #5d6fdb; background: #edf0ff; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.dashboard-footer { display: flex; justify-content: space-between; gap: 12px; padding: 24px 3px 5px; color: #9aa5b6; font-size: 10px; }
+.dashboard-footer span { text-align: right; }
 
-.close-button:hover {
-  transform: rotate(90deg);
-  background: #e5eaf4;
-}
-
-/* Modal action buttons */
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid #edf0f4;
-}
-
-.secondary-button {
-  padding: 10px 16px;
-  border: 1px solid #dfe4ed;
-  border-radius: 7px;
-  background: white;
-  color: #566176;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.secondary-button:hover {
-  background: #f6f8fb;
-}
-
-
-/* ==========================================
-   10. ENQUIRY DETAILS SHARED STYLES
-========================================== */
-
-.details-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin: 10px 0 22px;
-}
-
-.details-list>div {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 13px 0;
-  border-bottom: 1px solid #edf0f4;
-}
-
-.details-list span {
-  color: #8992a3;
-  font-size: 11px;
-}
-
-.details-list strong {
-  max-width: 65%;
-  overflow-wrap: anywhere;
-  color: #344054;
-  text-align: right;
-  font-size: 11px;
-}
-
-/* Status editor */
-
-.status-editor {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-top: 18px;
-  color: #536075;
-  font-size: 10px;
-  font-weight: 650;
-}
-
-.status-editor select {
-  width: 100%;
-  min-width: 0;
-}
-
-
-/* ==========================================
-   11. PLACEHOLDER AND FUTURE MODULES
-========================================== */
-
-.page-placeholder {
-  padding: 35px 0;
-}
-
-.page-placeholder h2 {
-  margin: 0 0 7px;
-  font-size: 21px;
-}
-
-.page-placeholder p {
-  margin: 0;
-  color: #8992a3;
-  font-size: 12px;
-}
-
-.coming-soon {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 8px 10px;
-  border-radius: 5px;
-  background: #edf2ff;
-  color: #4771cf;
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.8px;
-}
-
-
-/* ==========================================
-   12. APPLICATION FOOTER
-========================================== */
-
-.dashboard-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 5px 0 15px;
-  color: #98a0ae;
-  font-size: 9px;
-}
-
-
-/* ==========================================
-   13. RESPONSIVE APPLICATION LAYOUT
-========================================== */
-
-@media (max-width: 1050px) {
-  .main-content {
-    padding: 25px;
+@media (max-width: 900px) {
+  .main-content { width: 100%; padding: 22px clamp(16px, 3vw, 28px) 20px; }
+  .sidebar-scrim {
+    position: fixed; inset: 0; z-index: 25; display: block; border: 0;
+    background: rgba(9,17,34,.48); backdrop-filter: blur(3px);
+    animation: fade-in .2s ease both;
   }
 }
-
-@media (max-width: 760px) {
-  .main-content {
-    padding: 20px 14px;
-  }
-}
-
 @media (max-width: 560px) {
-
-  .enquiry-modal,
-  .details-modal {
-    padding: 19px;
-  }
-
-  .details-list>div {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .details-list strong {
-    max-width: 100%;
-    text-align: left;
-  }
+  .main-content { padding: 17px 14px 18px; }
+  .dashboard-footer { flex-direction: column; gap: 5px; font-size: 9px; }
+  .dashboard-footer span { text-align: left; }
+  .enquiry-modal, .details-modal { padding: 20px 17px; border-radius: 18px; }
+  .details-list > div { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .details-list strong { max-width: 100%; text-align: left; }
+  .modal-actions { flex-wrap: wrap; }
 }
-
-@media (max-width: 480px) {
-  .dashboard-footer {
-    flex-direction: column;
-  }
-}
-
-
-/* ==========================================
-   14. ACCESSIBILITY AND MOTION PREFERENCES
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
-/* ==========================================
-   END GLOBAL APPLICATION STYLES
-========================================== */

@@ -1,6 +1,7 @@
-
 const mongoose = require("mongoose");
 
+// ENQUIRY DATABASE MODEL
+// Stores contact information, pipeline status, notes, and follow-up details.
 const enquirySchema = new mongoose.Schema(
   {
     name: {
@@ -57,6 +58,19 @@ const enquirySchema = new mongoose.Schema(
       trim: true,
     },
 
+    // FOLLOW-UP DETAILS
+    // Optional date and note for the next action on this enquiry.
+    followUpDate: {
+      type: Date,
+      default: null,
+    },
+
+    followUpNote: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
     initials: {
       type: String,
       trim: true,
@@ -79,5 +93,7 @@ enquirySchema.pre("validate", function () {
       .toUpperCase();
   }
 });
+
+// END ENQUIRY DATABASE MODEL
 
 module.exports = mongoose.model("Enquiry", enquirySchema);

@@ -1,0 +1,440 @@
+/* ==========================================
+   FOLLOW-UP TASKS PAGE
+   ========================================== */
+
+.follow-up-page {
+    animation: view-arrive .48s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.follow-up-page-header {
+    margin: 28px 0 23px;
+}
+
+.follow-up-eyebrow {
+    color: #7b83c7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.follow-up-page-header h2 {
+    margin: 9px 0 6px;
+    color: #1b2942;
+    font: 800 25px "Manrope", sans-serif;
+    letter-spacing: -.8px;
+}
+
+.follow-up-page-header p {
+    max-width: 560px;
+    margin: 0;
+    color: #8290a6;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   SUMMARY CARDS
+   ========================================== */
+
+.follow-up-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.follow-up-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.summary-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 12px;
+}
+
+.follow-up-summary-card>div {
+    display: grid;
+    gap: 4px;
+}
+
+.follow-up-summary-card strong {
+    color: #263550;
+    font: 800 23px "Manrope", sans-serif;
+    line-height: 1;
+}
+
+.follow-up-summary-card>div span {
+    color: #8490a4;
+    font-size: 10px;
+}
+
+.summary-total .summary-icon {
+    color: #6078e9;
+    background: #eef1ff;
+}
+
+.summary-overdue .summary-icon {
+    color: #dc6677;
+    background: #fff0f2;
+}
+
+.summary-today .summary-icon {
+    color: #d8953d;
+    background: #fff5e8;
+}
+
+.summary-upcoming .summary-icon {
+    color: #1ba77b;
+    background: #e9f8f2;
+}
+
+/* ==========================================
+   FOLLOW-UP GROUPS
+   ========================================== */
+
+.follow-up-groups {
+    display: grid;
+    gap: 17px;
+}
+
+.follow-up-section {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #e8edf5;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.follow-up-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.follow-up-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.follow-up-section-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 11px;
+}
+
+.follow-up-section-heading h3 {
+    margin: 0 0 4px;
+    color: #28364e;
+    font: 800 14px "Manrope", sans-serif;
+}
+
+.follow-up-section-heading p {
+    margin: 0;
+    color: #8b97aa;
+    font-size: 10px;
+}
+
+.follow-up-section-count {
+    min-width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    padding: 0 7px;
+    border-radius: 9px;
+    color: #596fe0;
+    background: #eef1ff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.follow-up-section.overdue .follow-up-section-icon {
+    color: #dc6677;
+    background: #fff0f2;
+}
+
+.follow-up-section.today .follow-up-section-icon {
+    color: #d8953d;
+    background: #fff5e8;
+}
+
+.follow-up-section.upcoming .follow-up-section-icon {
+    color: #6078e9;
+    background: #eef1ff;
+}
+
+.follow-up-section.overdue .follow-up-section-count {
+    color: #c75c6d;
+    background: #fff0f2;
+}
+
+/* ==========================================
+   INDIVIDUAL TASK CARDS
+   ========================================== */
+
+.follow-up-task-list {
+    display: grid;
+    gap: 9px;
+}
+
+.follow-up-task {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    background: #fcfdff;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease,
+        transform .2s ease, box-shadow .2s ease;
+}
+
+.follow-up-task:hover {
+    border-color: #dce2ff;
+    background: #f8f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(67, 83, 158, .06);
+}
+
+.follow-up-task:focus-visible {
+    outline: 2px solid #7184e9;
+    outline-offset: 3px;
+}
+
+.follow-up-task-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.follow-up-task-avatar {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(145deg, #27b8c7, #6175eb);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.follow-up-task-copy {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.follow-up-task-copy strong {
+    overflow: hidden;
+    color: #35435b;
+    font-size: 11px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.follow-up-task-copy>span {
+    color: #7d8ba1;
+    font-size: 10px;
+}
+
+.follow-up-task-copy p {
+    overflow: hidden;
+    max-width: 440px;
+    margin: 2px 0 0;
+    color: #929daf;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.follow-up-task-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    flex: 0 0 auto;
+    color: #a0aabd;
+}
+
+.follow-up-status {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.follow-up-status.new {
+    color: #4866d7;
+    background: #edf1ff;
+}
+
+.follow-up-status.contacted {
+    color: #7957c8;
+    background: #f2edff;
+}
+
+.follow-up-status.qualified {
+    color: #128b67;
+    background: #e7f8f1;
+}
+
+.follow-up-status.proposal {
+    color: #b77922;
+    background: #fff4e4;
+}
+
+.follow-up-task-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #7d8ba1;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.follow-up-section.overdue .follow-up-task-date {
+    color: #cf6c79;
+}
+
+/* ==========================================
+   EMPTY STATES
+   ========================================== */
+
+.follow-up-section-empty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 11px;
+    color: #929daf;
+    background: #fafbfe;
+    font-size: 10px;
+}
+
+.follow-up-section-empty svg {
+    color: #27a77e;
+}
+
+.follow-up-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 65px 20px;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    background: #fff;
+    text-align: center;
+}
+
+.follow-up-empty-state>span {
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    color: #6478e7;
+    background: #eff1ff;
+}
+
+.follow-up-empty-state h3 {
+    margin: 15px 0 6px;
+    color: #35435b;
+    font: 800 15px "Manrope", sans-serif;
+}
+
+.follow-up-empty-state p {
+    max-width: 390px;
+    margin: 0;
+    color: #929daf;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 1000px) {
+    .follow-up-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .follow-up-task-meta {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 650px) {
+    .follow-up-page-header {
+        margin-top: 20px;
+    }
+
+    .follow-up-section {
+        padding: 15px;
+    }
+
+    .follow-up-task {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .follow-up-task-meta {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 51px;
+    }
+
+    .follow-up-task-copy p {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 400px) {
+    .follow-up-summary {
+        gap: 8px;
+    }
+
+    .follow-up-summary-card {
+        gap: 9px;
+        padding: 12px 10px;
+    }
+
+    .summary-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .follow-up-summary-card strong {
+        font-size: 20px;
+    }
+
+    .follow-up-summary-card>div span {
+        font-size: 9px;
+    }
+}

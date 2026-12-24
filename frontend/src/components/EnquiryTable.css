@@ -1,115 +1,18 @@
 /* ==========================================
-   ENQUIRY TABLE COMPONENT STYLES
-   All styling specific to the enquiry table.
+   ENQUIRY TABLE - READABLE RECORD GRID
 ========================================== */
 
-/* Table container */
-
-.table-wrapper {
-    overflow-x: auto;
-}
-
-/* Main table layout */
-
-.table-wrapper table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    white-space: nowrap;
-}
-
-/* Table headings */
-
-.table-wrapper th {
-    color: #8992a3;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    padding: 12px 10px;
-    border-bottom: 1px solid #edf0f4;
-}
-
-/* Table cells */
-
-.table-wrapper td {
-    padding: 13px 10px;
-    border-bottom: 1px solid #f0f1f5;
-    color: #687487;
-    font-size: 10px;
-}
-
-.table-wrapper tbody tr:last-child td {
-    border-bottom: none;
-}
-
-/* Contact information inside the table */
-
-.contact-cell {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.contact-cell strong,
-.contact-cell small {
-    display: block;
-}
-
-.contact-cell strong {
-    color: #263248;
-    font-size: 10px;
-    margin-bottom: 4px;
-}
-
-.contact-cell small {
-    color: #8992a3;
-    font-size: 9px;
-}
-
-/* Clickable table rows */
-
-.clickable-row {
-    cursor: pointer;
-}
-
-.table-wrapper tbody tr {
-    transition: background 0.2s ease;
-}
-
-.table-wrapper tbody tr:hover {
-    background: #f5f8ff;
-}
-
-/* Enquiry status badges */
-
-.table-wrapper .status-badge {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 9px;
-    font-weight: 650;
-}
-
-.table-wrapper .status-badge.new {
-    background: #edf2ff;
-    color: #4771cf;
-}
-
-.table-wrapper .status-badge.contacted {
-    background: #f1edff;
-    color: #805dc4;
-}
-
-.table-wrapper .status-badge.qualified {
-    background: #e8f8f1;
-    color: #19885f;
-}
-
-.table-wrapper .status-badge.proposal {
-    background: #fff3e6;
-    color: #c27d25;
-}
-
-/* ==========================================
-   END ENQUIRY TABLE COMPONENT STYLES
-========================================== */
+.table-wrapper { width: 100%; overflow-x: auto; border-radius: 11px; scrollbar-width: thin; scrollbar-color: #cbd4e4 transparent; }
+.table-wrapper table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; text-align: left; white-space: nowrap; }
+.table-wrapper th { padding: 12px 11px; border-bottom: 1px solid #edf0f5; color: #9aa5b5; background: #fbfcfe; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.table-wrapper th:first-child { border-radius: 9px 0 0 0; }.table-wrapper th:last-child { border-radius: 0 9px 0 0; }
+.table-wrapper td { padding: 13px 11px; border-bottom: 1px solid #f0f2f7; color: #68768d; font-size: 11px; }
+.table-wrapper tbody tr:last-child td { border-bottom: 0; }
+.contact-cell { display: flex; align-items: center; gap: 10px; }
+.contact-cell .contact-avatar { width: 34px; height: 34px; border-radius: 11px; }
+.contact-cell strong, .contact-cell small { display: block; }
+.contact-cell strong { margin-bottom: 3px; color: #2c3a52; font-size: 11px; font-weight: 750; }
+.contact-cell small { color: #97a1b1; font-size: 10px; }
+.clickable-row { cursor: pointer; outline: none; transition: background .18s ease; }
+.table-wrapper tbody tr:hover, .table-wrapper tbody tr:focus-visible { background: #f5f7ff; }
+.table-wrapper .status-badge { padding: 6px 9px; font-size: 9px; }

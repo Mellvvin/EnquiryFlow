@@ -1,104 +1,52 @@
 /* ==========================================
-   PIPELINE BOARD COMPONENT STYLES
+   PIPELINE BOARD - KANBAN EXPERIENCE
 ========================================== */
 
-.pipeline-page {
-    animation: pipelinePageEntrance 0.5s ease both;
-}
-
-@keyframes pipelinePageEntrance {
-    from {
-        opacity: 0.45;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Pipeline columns */
-
+.pipeline-page { padding-top: 1px; }
+.pipeline-intro { margin-bottom: 17px; }
 .pipeline-board {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(180px, 1fr));
-    align-items: stretch;
-    gap: 12px;
-    overflow-x: auto;
-    padding: 15px 3px 22px;
+  display: grid; grid-template-columns: repeat(5,minmax(190px,1fr));
+  align-items: start; gap: 12px; overflow-x: auto; padding: 5px 2px 16px;
+  scrollbar-width: thin; scrollbar-color: #c7d0e2 transparent;
 }
-
 .pipeline-column {
-    min-height: 230px;
-    padding: 13px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    background: #eef1f7;
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.25s ease;
+  min-width: 0; min-height: 330px; padding: 13px;
+  border: 1px solid #e6ebf4; border-radius: 17px;
+  background: linear-gradient(180deg,#f8faff,#f2f5fa);
+  transition: border-color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease;
 }
-
 .pipeline-column.drag-over {
-    transform: scale(1.015);
-    border: 1px dashed #4778e8;
-    background: #e2ebff;
+  border: 1px dashed #7e91f4; background: #eef1ff;
+  box-shadow: 0 0 0 4px rgba(98,119,235,.08); transform: translateY(-2px);
 }
-
-.pipeline-column h3 {
-    display: flex;
-    justify-content: space-between;
-    gap: 5px;
-    margin: 3px 0 13px;
-    font-size: 11px;
-}
-
-.pipeline-column h3 span {
-    color: #8992a3;
-}
-
-/* Empty pipeline column */
-
+.pipeline-column-heading { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.pipeline-column-heading > div { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.stage-index { color: #a3adbd; font-size: 9px; font-weight: 800; letter-spacing: .5px; }
+.pipeline-column h3 { margin: 0; color: #34425a; font: 800 11px "Manrope",sans-serif; }
+.pipeline-count { min-width: 24px; padding: 4px 7px; border: 1px solid #e5eaf3; border-radius: 20px; color: #6e7c94; background: white; text-align: center; font-size: 9px; font-weight: 800; }
+.pipeline-column-rule { height: 3px; margin: 12px 0 13px; border-radius: 4px; background: #dce3f0; }
+.stage-new .pipeline-column-rule { background: linear-gradient(90deg,#7588ee,#b4c0ff); }
+.stage-contacted .pipeline-column-rule { background: linear-gradient(90deg,#9274e8,#c6b7ff); }
+.stage-qualified .pipeline-column-rule { background: linear-gradient(90deg,#2bb69a,#a4e2d0); }
+.stage-proposal .pipeline-column-rule { background: linear-gradient(90deg,#e5a24b,#f4d3a1); }
+.stage-converted .pipeline-column-rule { background: linear-gradient(90deg,#22ad7d,#a4e6cb); }
 .pipeline-empty {
-    padding: 22px 8px;
-    border: 1px dashed #cbd3df;
-    border-radius: 7px;
-    color: #929bad;
-    text-align: center;
-    font-size: 10px;
+  min-height: 205px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px 11px; border: 1px dashed #d7dfec; border-radius: 13px;
+  color: #8d9ab0; background: rgba(255,255,255,.56); text-align: center;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
-
-/* Pipeline guidance */
-
-.pipeline-hint {
-    margin-top: 5px;
-    color: #758197;
-    font-size: 10px;
-}
-
-.pipeline-hint span {
-    margin-right: 5px;
-    color: #4778e8;
-}
-
-/* Small screen pipeline layout */
-
+.pipeline-empty-active { border-color: #8294f2; background: rgba(255,255,255,.9); transform: scale(.985); }
+.pipeline-empty-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 13px; color: #7788df; background: #edf0ff; }
+.pipeline-empty strong { color: #697791; font-size: 10px; font-weight: 750; }
+.pipeline-empty p { max-width: 145px; margin: 6px 0 0; color: #9aa5b6; font-size: 9px; line-height: 1.55; }
+.pipeline-hint { display: flex; align-items: flex-start; gap: 9px; margin: 2px 3px 0; padding: 12px 14px; border: 1px solid #e6eafe; border-radius: 12px; color: #7987a3; background: #f7f8ff; font-size: 10px; line-height: 1.55; }
+.pipeline-hint > svg { flex: 0 0 auto; color: #7a83e5; }
+.pipeline-hint strong { color: #596bba; margin-right: 4px; }
+@media (max-width: 900px) { .pipeline-board { grid-template-columns: repeat(5,minmax(205px,1fr)); } }
 @media (max-width: 560px) {
-    .pipeline-board {
-        grid-template-columns: repeat(5, minmax(190px, 1fr));
-    }
+  .pipeline-intro { align-items: flex-start; }
+  .pipeline-intro .demo-label { display: inline-flex; font-size: 8px; }
+  .pipeline-board { grid-template-columns: repeat(5,minmax(215px,1fr)); margin-right: -3px; }
+  .pipeline-column { min-height: 300px; }
 }
-
-/* Respect reduced-motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-    .pipeline-page {
-        animation: none;
-    }
-}
-
-/* ==========================================
-   END PIPELINE BOARD COMPONENT STYLES
-========================================== */

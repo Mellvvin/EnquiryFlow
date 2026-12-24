@@ -1,28 +1,35 @@
-
 const mongoose = require("mongoose");
 const Enquiry = require("../models/Enquiry");
 const { createActivity } = require("./activityController");
 
-// GET all enquiries
+// ENQUIRY RESPONSE FORMATTER
+// Keeps the enquiry data returned by every endpoint consistent.
+const formatEnquiry = (enquiry) => ({
+  id: enquiry._id.toString(),
+  name: enquiry.name,
+  company: enquiry.company,
+  email: enquiry.email,
+  phone: enquiry.phone,
+  service: enquiry.service,
+  date: enquiry.date,
+  status: enquiry.status,
+  source: enquiry.source,
+  notes: enquiry.notes,
+  followUpDate: enquiry.followUpDate,
+  followUpNote: enquiry.followUpNote,
+  initials: enquiry.initials,
+  createdAt: enquiry.createdAt,
+  updatedAt: enquiry.updatedAt,
+});
+
+// END ENQUIRY RESPONSE FORMATTER
+
+
+// GET ALL ENQUIRIES
 const getEnquiries = async (req, res) => {
   try {
     const enquiries = await Enquiry.find().sort({ createdAt: -1 });
-
-    const formattedEnquiries = enquiries.map((enquiry) => ({
-      id: enquiry._id.toString(),
-      name: enquiry.name,
-      company: enquiry.company,
-      email: enquiry.email,
-      phone: enquiry.phone,
-      service: enquiry.service,
-      date: enquiry.date,
-      status: enquiry.status,
-      source: enquiry.source,
-      notes: enquiry.notes,
-      initials: enquiry.initials,
-      createdAt: enquiry.createdAt,
-      updatedAt: enquiry.updatedAt,
-    }));
+    const formattedEnquiries = enquiries.map(formatEnquiry);
 
     res.status(200).json({
       success: true,
@@ -30,6 +37,8 @@ const getEnquiries = async (req, res) => {
       data: formattedEnquiries,
     });
   } catch (error) {
+    console.error("Get enquiries error:", error);
+
     res.status(500).json({
       success: false,
       message: "Failed to retrieve enquiries.",
@@ -37,7 +46,8 @@ const getEnquiries = async (req, res) => {
   }
 };
 
-// GET one enquiry
+
+// GET ONE ENQUIRY
 const getEnquiryById = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -58,23 +68,11 @@ const getEnquiryById = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: {
-        id: enquiry._id.toString(),
-        name: enquiry.name,
-        company: enquiry.company,
-        email: enquiry.email,
-        phone: enquiry.phone,
-        service: enquiry.service,
-        date: enquiry.date,
-        status: enquiry.status,
-        source: enquiry.source,
-        notes: enquiry.notes,
-        initials: enquiry.initials,
-        createdAt: enquiry.createdAt,
-        updatedAt: enquiry.updatedAt,
-      },
+      data: formatEnquiry(enquiry),
     });
   } catch (error) {
+    console.error("Get enquiry error:", error);
+
     res.status(500).json({
       success: false,
       message: "Failed to retrieve enquiry.",
@@ -82,7 +80,8 @@ const getEnquiryById = async (req, res) => {
   }
 };
 
-// CREATE enquiry
+
+// CREATE ENQUIRY
 const createEnquiry = async (req, res) => {
   try {
     const { name, company, email, phone, service, source, notes } = req.body;
@@ -104,7 +103,7 @@ const createEnquiry = async (req, res) => {
       notes,
     });
 
-    // Record enquiry creation in the activity collection
+    // Record enquiry creation in the activity collection.
     await createActivity({
       enquiry: enquiry._id,
       action: "created",
@@ -114,21 +113,7 @@ const createEnquiry = async (req, res) => {
     res.status(201).json({
       success: true,
       message: "Enquiry created successfully.",
-      data: {
-        id: enquiry._id.toString(),
-        name: enquiry.name,
-        company: enquiry.company,
-        email: enquiry.email,
-        phone: enquiry.phone,
-        service: enquiry.service,
-        date: enquiry.date,
-        status: enquiry.status,
-        source: enquiry.source,
-        notes: enquiry.notes,
-        initials: enquiry.initials,
-        createdAt: enquiry.createdAt,
-        updatedAt: enquiry.updatedAt,
-      },
+      data: formatEnquiry(enquiry),
     });
   } catch (error) {
     console.error("Create enquiry error:", error);
@@ -141,7 +126,7 @@ const createEnquiry = async (req, res) => {
 };
 
 
-// UPDATE enquiry status
+// UPDATE ENQUIRY STATUS
 const updateEnquiryStatus = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -179,31 +164,19 @@ const updateEnquiryStatus = async (req, res) => {
 
     const oldStatus = enquiry.status;
 
-    // Avoid recording an activity if the status hasn't changed
+    // Avoid recording an activity if the status hasn't changed.
     if (oldStatus === status) {
       return res.status(200).json({
         success: true,
         message: "Enquiry status is unchanged.",
-        data: {
-          id: enquiry._id.toString(),
-          name: enquiry.name,
-          company: enquiry.company,
-          email: enquiry.email,
-          phone: enquiry.phone,
-          service: enquiry.service,
-          date: enquiry.date,
-          status: enquiry.status,
-          source: enquiry.source,
-          notes: enquiry.notes,
-          initials: enquiry.initials,
-        },
+        data: formatEnquiry(enquiry),
       });
     }
 
     enquiry.status = status;
     await enquiry.save();
 
-    // Record status change in the activity collection
+    // Record the status change in the activity collection.
     await createActivity({
       enquiry: enquiry._id,
       action: "status_changed",
@@ -215,19 +188,7 @@ const updateEnquiryStatus = async (req, res) => {
     res.status(200).json({
       success: true,
       message: "Enquiry status updated successfully.",
-      data: {
-        id: enquiry._id.toString(),
-        name: enquiry.name,
-        company: enquiry.company,
-        email: enquiry.email,
-        phone: enquiry.phone,
-        service: enquiry.service,
-        date: enquiry.date,
-        status: enquiry.status,
-        source: enquiry.source,
-        notes: enquiry.notes,
-        initials: enquiry.initials,
-      },
+      data: formatEnquiry(enquiry),
     });
   } catch (error) {
     console.error("Update enquiry status error:", error);
@@ -240,31 +201,13 @@ const updateEnquiryStatus = async (req, res) => {
 };
 
 
-
-// UPDATE enquiry details
+// UPDATE ENQUIRY DETAILS AND FOLLOW-UP
 const updateEnquiry = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({
         success: false,
         message: "Invalid enquiry ID.",
-      });
-    }
-
-    const {
-      name,
-      company,
-      email,
-      phone,
-      service,
-      source,
-      notes,
-    } = req.body;
-
-    if (!name || !company || !email || !service) {
-      return res.status(400).json({
-        success: false,
-        message: "Name, company, email, and service are required.",
       });
     }
 
@@ -277,41 +220,104 @@ const updateEnquiry = async (req, res) => {
       });
     }
 
-    enquiry.name = name;
-    enquiry.company = company;
-    enquiry.email = email;
-    enquiry.phone = phone || "";
-    enquiry.service = service;
-    enquiry.source = source || "Website";
-    enquiry.notes = notes || "";
+    // Track whether the request is updating contact details.
+    // Follow-up-only requests do not need to send contact fields.
+    const detailFields = [
+      "name",
+      "company",
+      "email",
+      "phone",
+      "service",
+      "source",
+      "notes",
+    ];
+
+    const isUpdatingDetails = detailFields.some((field) =>
+      Object.prototype.hasOwnProperty.call(req.body, field)
+    );
+
+    // UPDATE CONTACT DETAILS
+    if (isUpdatingDetails) {
+      const {
+        name,
+        company,
+        email,
+        phone,
+        service,
+        source,
+        notes,
+      } = req.body;
+
+      const updatedName = name ?? enquiry.name;
+      const updatedCompany = company ?? enquiry.company;
+      const updatedEmail = email ?? enquiry.email;
+      const updatedService = service ?? enquiry.service;
+
+      if (
+        !String(updatedName).trim() ||
+        !String(updatedCompany).trim() ||
+        !String(updatedEmail).trim() ||
+        !String(updatedService).trim()
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Name, company, email, and service are required.",
+        });
+      }
+
+      enquiry.name = updatedName;
+      enquiry.company = updatedCompany;
+      enquiry.email = updatedEmail;
+      enquiry.phone = phone ?? enquiry.phone;
+      enquiry.service = updatedService;
+      enquiry.source = source ?? enquiry.source;
+      enquiry.notes = notes ?? enquiry.notes;
+    }
+
+    // UPDATE FOLLOW-UP DATE
+    // An empty date or null clears the existing follow-up date.
+    if (
+      Object.prototype.hasOwnProperty.call(req.body, "followUpDate")
+    ) {
+      if (req.body.followUpDate === null || req.body.followUpDate === "") {
+        enquiry.followUpDate = null;
+      } else {
+        const parsedDate = new Date(req.body.followUpDate);
+
+        if (Number.isNaN(parsedDate.getTime())) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid follow-up date.",
+          });
+        }
+
+        enquiry.followUpDate = parsedDate;
+      }
+    }
+
+    // UPDATE FOLLOW-UP NOTE
+    if (
+      Object.prototype.hasOwnProperty.call(req.body, "followUpNote")
+    ) {
+      enquiry.followUpNote = String(req.body.followUpNote ?? "").trim();
+    }
 
     await enquiry.save();
 
-    // Record enquiry update in the activity collection
-    await createActivity({
-      enquiry: enquiry._id,
-      action: "updated",
-      description: `${enquiry.name}'s enquiry details were updated.`,
-    });
+    // Only log a generic details activity when contact details were changed.
+    // Follow-up-only saves are not logged as generic enquiry edits.
+    if (isUpdatingDetails) {
+      await createActivity({
+        enquiry: enquiry._id,
+        action: "updated",
+        description: `${enquiry.name}'s enquiry details were updated.`,
+      });
+    }
 
     res.status(200).json({
       success: true,
       message: "Enquiry updated successfully.",
-      data: {
-        id: enquiry._id.toString(),
-        name: enquiry.name,
-        company: enquiry.company,
-        email: enquiry.email,
-        phone: enquiry.phone,
-        service: enquiry.service,
-        date: enquiry.date,
-        status: enquiry.status,
-        source: enquiry.source,
-        notes: enquiry.notes,
-        initials: enquiry.initials,
-        createdAt: enquiry.createdAt,
-        updatedAt: enquiry.updatedAt,
-      },
+      data: formatEnquiry(enquiry),
     });
   } catch (error) {
     console.error("Update enquiry error:", error);
@@ -324,6 +330,7 @@ const updateEnquiry = async (req, res) => {
 };
 
 
+// EXPORT ENQUIRY CONTROLLERS
 module.exports = {
   getEnquiries,
   getEnquiryById,
@@ -331,3 +338,5 @@ module.exports = {
   updateEnquiryStatus,
   updateEnquiry,
 };
+
+// END EXPORT ENQUIRY CONTROLLERS

@@ -1,109 +1,50 @@
-
 import "./EnquiriesView.css";
 import EnquiryTable from "./EnquiryTable";
+import Icon from "./Icon";
 
 // ==========================================
 // ENQUIRIES VIEW COMPONENT
-// Displays enquiry totals, search and status
-// filters, and the reusable enquiry table.
+// Searchable and filterable enquiry register.
 // ==========================================
 
 function EnquiriesView({
-  enquiries,
-  filteredEnquiries,
-  statuses,
-  search,
-  setSearch,
-  filter,
-  setFilter,
-  totalEnquiries,
-  newEnquiries,
-  converted,
-  countStatus,
-  onAddEnquiry,
-  onSelectEnquiry,
+  enquiries, filteredEnquiries, statuses, search, setSearch, filter, setFilter,
+  totalEnquiries, newEnquiries, converted, countStatus, onAddEnquiry, onSelectEnquiry,
 }) {
   return (
-    <section className="enquiries-page">
-      {/* Page heading and add button */}
+    <section className="enquiries-page view-enter">
+      {/* Page heading and create action */}
       <div className="page-intro">
-        <div>
-          <h2>Manage your enquiries</h2>
-          <p>
-            Capture, organise and track every potential customer.
-          </p>
-        </div>
-
-        <button className="primary-button" onClick={onAddEnquiry}>
-          + Add enquiry
-        </button>
+        <div><span className="eyebrow"><Icon name="inbox" size={13} /> CUSTOMER RECORDS</span><h2>Manage your enquiries</h2><p>Capture, organise and track every potential customer.</p></div>
+        <button className="primary-button" onClick={onAddEnquiry}><Icon name="plus" size={17} /> Add enquiry</button>
       </div>
 
-      {/* Enquiry summary cards */}
+      {/* Quick totals */}
       <div className="enquiry-summary">
-        <div>
-          <span>All enquiries</span>
-          <strong>{totalEnquiries}</strong>
-        </div>
-
-        <div>
-          <span>New</span>
-          <strong>{newEnquiries}</strong>
-        </div>
-
-        <div>
-          <span>Qualified</span>
-          <strong>{countStatus("Qualified")}</strong>
-        </div>
-
-        <div>
-          <span>Converted</span>
-          <strong>{converted}</strong>
-        </div>
+        <div className="summary-all"><span>All enquiries</span><strong>{totalEnquiries}</strong><i><Icon name="inbox" size={17} /></i></div>
+        <div className="summary-new"><span>New enquiries</span><strong>{newEnquiries}</strong><i><Icon name="sparkles" size={17} /></i></div>
+        <div className="summary-qualified"><span>Qualified</span><strong>{countStatus("Qualified")}</strong><i><Icon name="target" size={17} /></i></div>
+        <div className="summary-converted"><span>Converted</span><strong>{converted}</strong><i><Icon name="check" size={17} /></i></div>
       </div>
 
-      {/* Enquiry management table and filters */}
+      {/* Search, filters and records */}
       <div className="panel enquiry-management-panel">
         <div className="enquiry-toolbar">
-          <div>
-            <h3>All enquiries</h3>
-            <p>{filteredEnquiries.length} records found</p>
-          </div>
-
+          <div><h3>All enquiries</h3><p>{filteredEnquiries.length} of {enquiries.length} records shown</p></div>
           <div className="enquiry-controls">
-            <input
-              type="search"
-              placeholder="Search contacts or companies..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-
-            <select
-              value={filter}
-              onChange={(event) => setFilter(event.target.value)}
-            >
-              <option value="All">All statuses</option>
-
-              {statuses.map((status) => (
-                <option key={status} value={status}>
-                  {status}
-                </option>
-              ))}
-            </select>
+            <label className="search-field"><Icon name="search" size={17} /><input type="search" aria-label="Search enquiries" placeholder="Search contacts or companies..." value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+            <label className="filter-field"><Icon name="filter" size={16} /><select aria-label="Filter by status" value={filter} onChange={(event) => setFilter(event.target.value)}><option value="All">All statuses</option>{statuses.map((status) => <option key={status} value={status}>{status}</option>)}</select></label>
           </div>
         </div>
 
-        <EnquiryTable
-          enquiries={filteredEnquiries}
-          onSelect={onSelectEnquiry}
-        />
-
-        {/* Empty search result message */}
-        {filteredEnquiries.length === 0 && (
-          <div className="empty-state">
-            <div>⌕</div>
-            <strong>No enquiries found</strong>
-            <p>Try another search or change the status filter.</p>
+        {filteredEnquiries.length ? (
+          <EnquiryTable enquiries={filteredEnquiries} onSelect={onSelectEnquiry} />
+        ) : (
+          <div className="empty-state enquiry-no-results">
+            <div><Icon name="search" size={24} /></div>
+            <strong>{enquiries.length ? "No matching enquiries" : "Your enquiry register is empty"}</strong>
+            <p>{enquiries.length ? "Try another name, company or status filter." : "Add your first enquiry and it will appear here."}</p>
+            {!enquiries.length && <button className="primary-button" onClick={onAddEnquiry}><Icon name="plus" size={16} /> Add first enquiry</button>}
           </div>
         )}
       </div>

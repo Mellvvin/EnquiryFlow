@@ -1,73 +1,78 @@
-
 import "./AppSidebar.css";
+import Icon from "./Icon";
 
 // ==========================================
 // APP SIDEBAR COMPONENT
-// Displays workspace branding, navigation,
-// enquiry count and the demo user profile.
+// Responsive workspace navigation. On
+// compact screens it becomes an off-canvas
+// drawer controlled by the application shell.
 // ==========================================
 
-function AppSidebar({ activeView, enquiryCount, onNavigate }) {
+function AppSidebar({
+  activeView,
+  enquiryCount,
+  onNavigate,
+  isMobileOpen,
+}) {
   const navigationItems = [
-    ["Dashboard", "▦"],
-    ["Enquiries", "✉"],
-    ["Lead Pipeline", "◫"],
-    ["Follow-up Tasks", "✓"],
-    ["Appointments", "▣"],
-    ["Proposals", "▤"],
+    ["Dashboard", "dashboard"],
+    ["Enquiries", "inbox"],
+    ["Lead Pipeline", "pipeline"],
+    ["Follow-up Tasks", "check"],
+    ["Appointments", "calendar"],
+    ["Proposals", "file"],
   ];
 
   return (
-    <aside className="sidebar">
-      {/* Workspace branding */}
+    <aside className={`sidebar ${isMobileOpen ? "sidebar-open" : ""}`}>
+      {/* Brand identity */}
       <div className="brand">
-        <div className="brand-icon">E</div>
-        <span>EnquiryFlow</span>
+        <div className="brand-icon"><span>E</span></div>
+        <div className="brand-copy">
+          <strong>EnquiryFlow</strong>
+          <small>WORKSPACE</small>
+        </div>
       </div>
 
-      {/* Main navigation */}
+      {/* Primary navigation */}
       <div className="workspace-label">WORKSPACE</div>
-
-      <nav className="navigation">
-        {navigationItems.map(([label, symbol]) => (
+      <nav className="navigation" aria-label="Main navigation">
+        {navigationItems.map(([label, icon]) => (
           <button
+            type="button"
             key={label}
-            className={`nav-link ${
-              activeView === label ? "active" : ""
-            }`}
+            title={label}
+            aria-current={activeView === label ? "page" : undefined}
+            className={`nav-link ${activeView === label ? "active" : ""}`}
             onClick={() => onNavigate(label)}
           >
-            <span>{symbol}</span>
-            {label}
-
-            {label === "Enquiries" && (
-              <span className="nav-count">{enquiryCount}</span>
-            )}
+            <span className="nav-icon"><Icon name={icon} size={19} /></span>
+            <span className="nav-label">{label}</span>
+            {label === "Enquiries" && <span className="nav-count">{enquiryCount}</span>}
           </button>
         ))}
       </nav>
 
-      {/* Settings and demo profile */}
+      {/* Secondary navigation and demo profile */}
       <div className="sidebar-bottom">
-        <div className="workspace-label">SETTINGS</div>
-
+        <div className="workspace-label">PREFERENCES</div>
         <button
-          className={`nav-link ${
-            activeView === "Settings" ? "active" : ""
-          }`}
+          type="button"
+          title="Settings"
+          className={`nav-link ${activeView === "Settings" ? "active" : ""}`}
           onClick={() => onNavigate("Settings")}
         >
-          <span>⚙</span>
-          Settings
+          <span className="nav-icon"><Icon name="settings" size={19} /></span>
+          <span className="nav-label">Settings</span>
         </button>
 
         <div className="profile">
           <div className="profile-avatar">AM</div>
-
-          <div>
+          <div className="profile-copy">
             <strong>Alex Morgan</strong>
-            <small>Administrator</small>
+            <small>Workspace admin</small>
           </div>
+          <span className="profile-presence" title="Demo profile" />
         </div>
       </div>
     </aside>

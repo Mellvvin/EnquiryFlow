@@ -1,12 +1,12 @@
 
 import "./DashboardView.css";
 import EnquiryTable from "./EnquiryTable";
+import Icon from "./Icon";
 
 // ==========================================
 // DASHBOARD VIEW COMPONENT
-// Displays the dashboard metrics, pipeline
-// summary, follow-up activity and recent
-// enquiries.
+// Displays the KPI overview, pipeline health,
+// follow-up activity and recent enquiries.
 // ==========================================
 
 function DashboardView({
@@ -19,157 +19,349 @@ function DashboardView({
   onNavigate,
   onSelectEnquiry,
 }) {
+  const pipelineStages = ["New", "Contacted", "Qualified", "Proposal", "Converted"];
+
+  // ==========================================
+  // FOLLOW-UP DATE HELPERS
+  // Parse date-only values as local calendar
+  // dates to avoid timezone-related date shifts.
+  // ==========================================
+
+  const getLocalDateParts = (value) => {
+    if (!value) return null;
+
+    // Date input values and MongoDB ISO strings
+    // both begin with the intended calendar date.
+    if (typeof value === "string") {
+      const dateMatch = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+      if (dateMatch) {
+        return {
+          year: Number(dateMatch[1]),
+          month: Number(dateMatch[2]),
+          day: Number(dateMatch[3]),
+        };
+      }
+    }
+
+    const parsedDate = new Date(value);
+
+    if (Number.isNaN(parsedDate.getTime())) return null;
+
+    return {
+      year: parsedDate.getFullYear(),
+      month: parsedDate.getMonth() + 1,
+      day: parsedDate.getDate(),
+    };
+  };
+
+  const formatFollowUpDate = (dateParts) => {
+    const date = new Date(
+      dateParts.year,
+      dateParts.month - 1,
+      dateParts.day
+    );
+
+    return date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  // ==========================================
+  // FOLLOW-UP SUMMARY
+  // Group active enquiries into overdue,
+  // due today and upcoming follow-ups.
+  // ==========================================
+
+  const today = new Date();
+
+  const todayKey =
+    Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) /
+    (24 * 60 * 60 * 1000);
+
+  const followUpItems = (enquiries || [])
+    .filter((enquiry) => enquiry.status !== "Converted")
+    .map((enquiry) => {
+      const dateParts = getLocalDateParts(enquiry.followUpDate);
+
+      if (!dateParts) return null;
+
+      const followUpKey =
+        Date.UTC(
+          dateParts.year,
+          dateParts.month - 1,
+          dateParts.day
+        ) /
+        (24 * 60 * 60 * 1000);
+
+      const daysFromToday = followUpKey - todayKey;
+
+      let category = "upcoming";
+
+      if (daysFromToday < 0) {
+        category = "overdue";
+      } else if (daysFromToday === 0) {
+        category = "today";
+      }
+
+      return {
+        ...enquiry,
+        dateParts,
+        daysFromToday,
+        category,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => {
+      // Overdue tasks first, then today's tasks,
+      // followed by upcoming tasks in date order.
+      return (
+        a.dateParts.year - b.dateParts.year ||
+        a.dateParts.month - b.dateParts.month ||
+        a.dateParts.day - b.dateParts.day
+      );
+    });
+
+  const pendingFollowUps = followUpItems.length;
+  const visibleFollowUps = [
+    ...followUpItems.filter((item) => item.category === "overdue"),
+    ...followUpItems.filter((item) => item.category === "today"),
+    ...followUpItems.filter((item) => item.category === "upcoming"),
+  ].slice(0, 4);
+
+  // ==========================================
+  // FOLLOW-UP LABELS
+  // Provide a clear date label for each task.
+  // ==========================================
+
+  const getFollowUpLabel = (item) => {
+    if (item.category === "overdue") {
+      return `Overdue · ${formatFollowUpDate(item.dateParts)}`;
+    }
+
+    if (item.category === "today") {
+      return "Due today";
+    }
+
+    return `Upcoming · ${formatFollowUpDate(item.dateParts)}`;
+  };
+
   return (
-    <>
-      {/* Dashboard welcome section */}
+    <div className="dashboard-view">
+      {/* Welcome banner and primary action */}
       <section className="welcome-section">
-        <div>
-          <h2>Good morning, Alex 👋</h2>
-          <p>Here's what's happening with your enquiries today.</p>
+        <div className="welcome-copy">
+          <span className="eyebrow">
+            <Icon name="sparkles" size={13} /> YOUR WORKSPACE AT A GLANCE
+          </span>
+          <h2>Good morning, Alex <span>✦</span></h2>
+          <p>Here’s what’s happening with your enquiries today.</p>
         </div>
 
         <button className="primary-button" onClick={onAddEnquiry}>
-          + Add enquiry
+          <Icon name="plus" size={17} /> Add enquiry
         </button>
       </section>
 
-      {/* Dashboard metric cards */}
+      {/* KPI cards */}
       <section className="metrics-grid">
-        <div className="metric-card">
-          <div className="metric-heading">
-            Total enquiries <span>✉</span>
+        <article className="metric-card metric-blue">
+          <div className="metric-top">
+            <span>Total enquiries</span>
+            <i><Icon name="inbox" size={19} /></i>
           </div>
           <div className="metric-value">{totalEnquiries}</div>
-          <div className="metric-note">All recorded enquiries</div>
-        </div>
+          <div className="metric-bottom">
+            <span className="metric-indicator blue-indicator" />
+            All recorded enquiries
+          </div>
+        </article>
 
-        <div className="metric-card">
-          <div className="metric-heading">
-            New enquiries <span>✦</span>
+        <article className="metric-card metric-violet">
+          <div className="metric-top">
+            <span>New enquiries</span>
+            <i><Icon name="sparkles" size={19} /></i>
           </div>
           <div className="metric-value">{newEnquiries}</div>
-          <div className="metric-note">Awaiting first contact</div>
-        </div>
-
-        <div className="metric-card">
-          <div className="metric-heading">
-            Pending follow-ups <span>◷</span>
+          <div className="metric-bottom">
+            <span className="metric-indicator violet-indicator" />
+            Awaiting first contact
           </div>
-          <div className="metric-value">7</div>
-          <div className="metric-note warning">Needs attention</div>
-        </div>
+        </article>
 
-        <div className="metric-card">
-          <div className="metric-heading">
-            Converted clients <span>✓</span>
+        <article className="metric-card metric-amber">
+          <div className="metric-top">
+            <span>Pending follow-ups</span>
+            <i><Icon name="clock" size={19} /></i>
+          </div>
+          <div className="metric-value">{pendingFollowUps}</div>
+          <div className="metric-bottom">
+            <span className="metric-indicator amber-indicator" />
+            Needs attention
+          </div>
+        </article>
+
+        <article className="metric-card metric-green">
+          <div className="metric-top">
+            <span>Converted clients</span>
+            <i><Icon name="users" size={19} /></i>
           </div>
           <div className="metric-value">{converted}</div>
-          <div className="metric-note positive">
+          <div className="metric-bottom">
+            <span className="metric-indicator green-indicator" />
             Successful conversions
           </div>
-        </div>
+        </article>
       </section>
 
       {/* Pipeline summary and follow-up activity */}
       <section className="dashboard-grid">
-        <div className="panel pipeline-panel">
+        <article className="panel pipeline-panel">
           <div className="panel-header">
             <div>
+              <span className="panel-kicker">PERFORMANCE</span>
               <h3>Enquiry pipeline</h3>
-              <p>Track enquiries through your sales process.</p>
+              <p>Track opportunities as they move through your sales process.</p>
             </div>
 
             <button
               className="text-button"
               onClick={() => onNavigate("Lead Pipeline")}
             >
-              View pipeline →
+              View pipeline <Icon name="arrow" size={14} />
             </button>
           </div>
 
           <div className="pipeline-list">
-            {[
-              "New",
-              "Contacted",
-              "Qualified",
-              "Proposal",
-              "Converted",
-            ].map((status) => (
+            {pipelineStages.map((status) => (
               <div className="pipeline-row" key={status}>
                 <div className="pipeline-info">
-                  <span
-                    className={`pipeline-dot dot-${status.toLowerCase()}`}
-                  />
+                  <span className={`pipeline-dot dot-${status.toLowerCase()}`} />
                   <span>{status}</span>
                 </div>
 
-                <strong>{countStatus(status)}</strong>
+                <div className="pipeline-row-value">
+                  <strong>{countStatus(status)}</strong>
+                  <div className="pipeline-mini-track">
+                    <span
+                      style={{
+                        width: `${
+                          totalEnquiries
+                            ? Math.max(
+                                5,
+                                (countStatus(status) / totalEnquiries) * 100
+                              )
+                            : 0
+                        }%`,
+                      }}
+                    />
+                  </div>
+                </div>
               </div>
             ))}
           </div>
-        </div>
+        </article>
 
-        <div className="panel activity-panel">
+        {/* ==========================================
+            REAL FOLLOW-UP ACTIVITY
+            Clicking a task opens its enquiry details.
+        ========================================== */}
+        <article className="panel activity-panel">
           <div className="panel-header">
             <div>
+              <span className="panel-kicker">STAY ON TOP OF IT</span>
               <h3>Follow-up activity</h3>
-              <p>Tasks requiring attention.</p>
+              <p>Tasks that need your attention.</p>
             </div>
 
-            <span className="attention-count">7 pending</span>
+            <span className="attention-count">
+              <i /> {pendingFollowUps} pending
+            </span>
           </div>
 
-          <div className="activity-item">
-            <div className="activity-icon overdue">!</div>
+          {visibleFollowUps.length > 0 ? (
+            <div className="activity-list">
+              {visibleFollowUps.map((item) => (
+                <button
+                  className="activity-item activity-task"
+                  key={item._id || item.id}
+                  onClick={() => onSelectEnquiry(item)}
+                  type="button"
+                >
+                  <div className={`activity-icon ${item.category === "overdue" ? "overdue" : "upcoming"}`}>
+                    <Icon
+                      name={item.category === "overdue" ? "alert" : "clock"}
+                      size={17}
+                    />
+                  </div>
 
-            <div>
-              <strong>Follow up with Sarah Mwangi</strong>
-              <small>Initial consultation enquiry</small>
-              <span className="activity-time">Overdue · 2 hours</span>
+                  <div className="activity-copy">
+                    <strong>{item.name}</strong>
+                    <small>
+                      {item.followUpNote?.trim() ||
+                        `${item.company} · ${item.service}`}
+                    </small>
+                    <span
+                      className={`activity-time ${
+                        item.category === "overdue" ? "overdue-time" : ""
+                      }`}
+                    >
+                      {getFollowUpLabel(item)}
+                    </span>
+                  </div>
+                </button>
+              ))}
             </div>
-          </div>
-
-          <div className="activity-item">
-            <div className="activity-icon upcoming">◷</div>
-
-            <div>
-              <strong>Contact David Kamau</strong>
-              <small>Discuss consultation requirements</small>
-              <span className="activity-time">Due today · 2:00 PM</span>
+          ) : (
+            <div className="dashboard-empty follow-up-empty">
+              <span><Icon name="check" size={23} /></span>
+              <strong>No pending follow-ups</strong>
+              <p>Follow-ups you schedule will appear here.</p>
             </div>
-          </div>
+          )}
 
           <button
-            className="text-button"
+            className="text-button activity-link"
             onClick={() => onNavigate("Follow-up Tasks")}
           >
-            View all tasks →
+            View all tasks <Icon name="arrow" size={14} />
           </button>
-        </div>
+        </article>
       </section>
 
-      {/* Recent enquiries table */}
+      {/* Latest enquiries */}
       <section className="panel enquiries-panel">
         <div className="panel-header">
           <div>
+            <span className="panel-kicker">LATEST RECORDS</span>
             <h3>Recent enquiries</h3>
-            <p>Keep track of your latest potential customers.</p>
+            <p>Your newest potential customers, all in one place.</p>
           </div>
 
           <button
             className="text-button"
             onClick={() => onNavigate("Enquiries")}
           >
-            View all enquiries →
+            View all enquiries <Icon name="arrow" size={14} />
           </button>
         </div>
 
-        <EnquiryTable
-          enquiries={enquiries.slice(0, 4)}
-          onSelect={onSelectEnquiry}
-        />
+        {enquiries.length ? (
+          <EnquiryTable
+            enquiries={enquiries.slice(0, 4)}
+            onSelect={onSelectEnquiry}
+          />
+        ) : (
+          <div className="dashboard-empty">
+            <span><Icon name="inboxEmpty" size={23} /></span>
+            <strong>Your enquiry list is ready</strong>
+            <p>Add your first enquiry to see it appear here.</p>
+          </div>
+        )}
       </section>
-    </>
+    </div>
   );
 }
 
