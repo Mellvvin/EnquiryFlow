@@ -12,6 +12,7 @@ import DashboardView from "./components/DashboardView";
 import EnquiriesView from "./components/EnquiriesView";
 import PipelineBoard from "./components/PipelineBoard";
 import FollowUpTasks from "./components/FollowUpTasks";
+import AppointmentsView from "./components/AppointmentsView";
 import EnquiryDetails from "./components/EnquiryDetails";
 import EnquiryForm from "./components/EnquiryForm";
 import Icon from "./components/Icon";
@@ -475,13 +476,26 @@ function App() {
           />
         )}
 
+                {/* ==========================================
+            APPOINTMENTS VIEW
+            Manages meetings linked to enquiries.
+        ========================================== */}
+        {!loading && !apiError && activeView === "Appointments" && (
+          <AppointmentsView
+            enquiries={enquiries}
+            onSelectEnquiry={openEnquiry}
+          />
+        )}
+
         {/* Other workspace modules still under development */}
+        {/* the placeholder exclusion or the existing placeholder condition */}
         {!loading && !apiError &&
           ![
             "Dashboard",
             "Enquiries",
             "Lead Pipeline",
             "Follow-up Tasks",
+            "Appointments",
           ].includes(activeView) && (
             <section className="page-placeholder">
               <h2>{activeView}</h2>

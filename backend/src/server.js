@@ -18,8 +18,12 @@ app.use(express.json());
 
 // API routes
 const enquiryRoutes = require("./routes/enquiryRoutes");
+const appointmentRoutes = require("./routes/appointmentRoutes");
 
 app.use("/api/enquiries", enquiryRoutes);
+
+// Appointment API routes
+app.use("/api/appointments", appointmentRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
