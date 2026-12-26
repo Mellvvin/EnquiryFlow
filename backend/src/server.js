@@ -16,14 +16,23 @@ app.use(cors({
 
 app.use(express.json());
 
-// API routes
+
+// ==========================================
+// API ROUTES
+// Registers the separate workspace modules.
+// ==========================================
+
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const appointmentRoutes = require("./routes/appointmentRoutes");
+const proposalRoutes = require("./routes/proposalRoutes");
 
 app.use("/api/enquiries", enquiryRoutes);
-
-// Appointment API routes
 app.use("/api/appointments", appointmentRoutes);
+app.use("/api/proposals", proposalRoutes);
+
+// ==========================================
+// END API ROUTES
+// ==========================================
 
 // Health check
 app.get("/api/health", (req, res) => {
