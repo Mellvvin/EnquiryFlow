@@ -13,6 +13,8 @@ import EnquiriesView from "./components/EnquiriesView";
 import PipelineBoard from "./components/PipelineBoard";
 import FollowUpTasks from "./components/FollowUpTasks";
 import AppointmentsView from "./components/AppointmentsView";
+// Proposal management view.
+import ProposalsView from "./components/ProposalsView";
 import EnquiryDetails from "./components/EnquiryDetails";
 import EnquiryForm from "./components/EnquiryForm";
 import Icon from "./components/Icon";
@@ -487,16 +489,28 @@ function App() {
           />
         )}
 
+                {/* ==========================================
+            PROPOSALS VIEW
+            Manages client proposals linked to enquiries.
+        ========================================== */}
+        {!loading && !apiError && activeView === "Proposals" && (
+          <ProposalsView
+            enquiries={enquiries}
+            onSelectEnquiry={openEnquiry}
+          />
+        )}
+
         {/* Other workspace modules still under development */}
         {/* the placeholder exclusion or the existing placeholder condition */}
         {!loading && !apiError &&
           ![
-            "Dashboard",
-            "Enquiries",
-            "Lead Pipeline",
-            "Follow-up Tasks",
-            "Appointments",
-          ].includes(activeView) && (
+              "Dashboard",
+              "Enquiries",
+              "Lead Pipeline",
+              "Follow-up Tasks",
+              "Appointments",
+              "Proposals",
+            ].includes(activeView) && (
             <section className="page-placeholder">
               <h2>{activeView}</h2>
               <p>

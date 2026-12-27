@@ -1,0 +1,504 @@
+/* ==========================================
+   PROPOSAL PREVIEW OVERLAY
+   ========================================== */
+
+.proposal-preview-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+    background: rgba(15, 24, 40, 0.68);
+    backdrop-filter: blur(4px);
+}
+
+.proposal-preview-modal {
+    display: flex;
+    flex-direction: column;
+    width: min(900px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    border-radius: 14px;
+    background: #f2f4f8;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   PREVIEW TOOLBAR
+   ========================================== */
+
+.proposal-preview-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding: 17px 22px;
+    border-bottom: 1px solid #e4e8ef;
+    background: #fff;
+}
+
+.proposal-preview-toolbar>div:first-child>span {
+    display: block;
+    margin-bottom: 4px;
+    color: #8993a2;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.proposal-preview-toolbar h2 {
+    margin: 0;
+    color: #263244;
+    font-size: 16px;
+}
+
+.proposal-preview-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.proposal-preview-print,
+.proposal-preview-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #5268d9;
+    border-radius: 8px;
+    background: #5268d9;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.proposal-preview-print:hover,
+.proposal-preview-download:hover {
+    background: #4055c5;
+    transform: translateY(-1px);
+}
+
+.proposal-preview-download:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.proposal-preview-close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e4e8ef;
+    border-radius: 8px;
+    background: #fff;
+    color: #687386;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.proposal-preview-error {
+    margin: 12px 22px 0;
+    padding: 10px 12px;
+    border: 1px solid #f1caca;
+    border-radius: 7px;
+    background: #fff1f1;
+    color: #a52b2b;
+    font-size: 12px;
+}
+
+/* ==========================================
+   DOCUMENT CANVAS
+   The document itself does not scroll.
+   The preview modal handles scrolling instead.
+   ========================================== */
+
+.proposal-document-printable {
+    box-sizing: border-box;
+    width: calc(100% - 48px);
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 54px 58px;
+    background: #fff;
+    color: #253247;
+    box-shadow: 0 5px 25px rgba(25, 40, 65, 0.08);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.proposal-document-topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #5268d9;
+}
+
+.proposal-document-topline span {
+    color: #5268d9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.proposal-document-heading {
+    padding: 36px 0 26px;
+}
+
+.proposal-document-heading>span {
+    color: #8792a3;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.proposal-document-heading h1 {
+    margin: 12px 0 10px;
+    color: #202c40;
+    font-size: 29px;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+    overflow-wrap: anywhere;
+}
+
+.proposal-document-heading p {
+    margin: 0;
+    color: #788496;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.proposal-document-reference {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 17px 19px;
+    border: 1px solid #e8ecf2;
+    border-radius: 8px;
+    background: #f8f9fc;
+}
+
+.proposal-document-reference div,
+.proposal-document-dates div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.proposal-document-reference span,
+.proposal-document-dates span,
+.proposal-document-client>div>span,
+.proposal-document-value>span {
+    color: #8993a2;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.proposal-document-reference strong {
+    color: #334157;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.proposal-document-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: #e8ecf2;
+}
+
+/* ==========================================
+   CLIENT AND DATE INFORMATION
+   ========================================== */
+
+.proposal-document-client {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.proposal-document-client h2 {
+    margin: 12px 0 7px;
+    color: #263449;
+    font-size: 17px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.proposal-document-client p {
+    margin: 5px 0;
+    color: #697689;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.proposal-document-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.proposal-document-dates strong {
+    color: #334157;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   PROPOSED VALUE
+   ========================================== */
+
+.proposal-document-value {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 23px;
+    border-left: 3px solid #5268d9;
+    background: #f4f6fc;
+}
+
+.proposal-document-value strong {
+    color: #263449;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PROPOSAL DESCRIPTION
+   ========================================== */
+
+.proposal-document-description {
+    padding: 30px 0 35px;
+}
+
+.proposal-document-description h2 {
+    margin: 0 0 15px;
+    color: #263449;
+    font-size: 15px;
+}
+
+.proposal-document-description p {
+    margin: 0;
+    color: #536175;
+    font-size: 12px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DOCUMENT FOOTER
+   ========================================== */
+
+.proposal-document-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #e8ecf2;
+}
+
+.proposal-document-footer>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.proposal-document-footer strong {
+    color: #5268d9;
+    font-size: 10px;
+}
+
+.proposal-document-footer span {
+    color: #8993a2;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   RESPONSIVE PREVIEW
+   ========================================== */
+
+@media (max-width: 640px) {
+    .proposal-preview-overlay {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .proposal-preview-modal {
+        max-height: calc(100vh - 20px);
+    }
+
+    .proposal-preview-toolbar {
+        align-items: flex-start;
+        padding: 13px;
+    }
+
+    .proposal-preview-toolbar-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .proposal-preview-print,
+    .proposal-preview-download {
+        min-height: 35px;
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    .proposal-document-printable {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        padding: 30px 23px;
+    }
+
+    .proposal-document-heading {
+        padding: 28px 0 22px;
+    }
+
+    .proposal-document-heading h1 {
+        font-size: 23px;
+    }
+
+    .proposal-document-client {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .proposal-document-value {
+        margin-top: 25px;
+        padding: 18px;
+    }
+
+    .proposal-document-value strong {
+        font-size: 23px;
+    }
+
+    .proposal-document-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================
+   PRINT LAYOUT
+   Removes modal constraints and prints only
+   the proposal, starting at the first page.
+   ========================================== */
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        display: block !important;
+        width: auto !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .proposal-preview-overlay,
+    .proposal-preview-overlay * {
+        visibility: visible !important;
+    }
+
+    .proposal-preview-overlay {
+        position: absolute !important;
+        inset: 0 auto auto 0 !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+        backdrop-filter: none !important;
+    }
+
+    .proposal-preview-modal {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+    }
+
+    .proposal-preview-toolbar,
+    .proposal-preview-error {
+        display: none !important;
+    }
+
+    .proposal-document-printable {
+        display: block !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        color: #253247 !important;
+        background: #fff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .proposal-document-topline,
+    .proposal-document-heading,
+    .proposal-document-reference,
+    .proposal-document-client,
+    .proposal-document-value,
+    .proposal-document-footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .proposal-document-description {
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+}
+
+/* ==========================================
+   END PROPOSAL PREVIEW STYLING
+   ========================================== */
