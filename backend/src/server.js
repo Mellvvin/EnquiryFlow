@@ -9,13 +9,15 @@ const app = express();
 
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+// ==========================================
+// APPLICATION MIDDLEWARE
+// ==========================================
+
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: "http://localhost:5173",
 }));
 
 app.use(express.json());
-
 
 // ==========================================
 // API ROUTES
@@ -25,25 +27,34 @@ app.use(express.json());
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const appointmentRoutes = require("./routes/appointmentRoutes");
 const proposalRoutes = require("./routes/proposalRoutes");
+const settingsRoutes = require("./routes/settingsRoutes");
 
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/proposals", proposalRoutes);
+app.use("/api/settings", settingsRoutes);
 
 // ==========================================
 // END API ROUTES
 // ==========================================
 
-// Health check
+// ==========================================
+// BACKEND HEALTH CHECK
+// ==========================================
+
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
     message: "EnquiryFlow backend is running",
-    database: "connected"
+    database: "connected",
   });
 });
 
-// Start server after connecting to MongoDB
+// ==========================================
+// START SERVER
+// Wait for MongoDB before accepting requests.
+// ==========================================
+
 const startServer = async () => {
   await connectDB();
 

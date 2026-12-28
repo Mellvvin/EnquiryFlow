@@ -1,11 +1,13 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+// ==========================================
+// VITE CONFIGURATION
+// Keeps the standard React development server
+// without the additional Vite DevTools dock.
+// ==========================================
+
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
   plugins: [react()],
-})
+});

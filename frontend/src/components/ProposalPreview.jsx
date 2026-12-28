@@ -4,12 +4,33 @@ import "./ProposalPreview.css";
 import Icon from "./Icon";
 
 // ==========================================
+// DEFAULT WORKSPACE IDENTITY
+// Used when optional business details have not
+// been configured in Settings.
+// ==========================================
+
+const DEFAULT_WORKSPACE_SETTINGS = {
+  businessName: "",
+  businessEmail: "",
+  phone: "",
+  website: "",
+  description: "",
+  defaultCurrency: "KES",
+  timezone: "Africa/Nairobi",
+  dateFormat: "DD/MM/YYYY",
+};
+
+// ==========================================
 // PROPOSAL PREVIEW
 // Displays a client-facing proposal and provides
 // separate print and direct PDF download actions.
 // ==========================================
 
-function ProposalPreview({ proposal, onClose }) {
+function ProposalPreview({
+  proposal,
+  workspaceSettings = DEFAULT_WORKSPACE_SETTINGS,
+  onClose,
+}) {
   const documentRef = useRef(null);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState("");
@@ -18,27 +39,79 @@ function ProposalPreview({ proposal, onClose }) {
 
   const client = proposal.enquiry || {};
 
-  // Format the proposal amount using its selected currency.
+  // Combine saved workspace identity with safe defaults.
+  const business = {
+    ...DEFAULT_WORKSPACE_SETTINGS,
+    ...workspaceSettings,
+  };
+
+  const businessName = business.businessName?.trim() || "EnquiryFlow";
+
+  // ==========================================
+  // CURRENCY FORMATTING
+  // Uses the currency stored on this proposal,
+  // not the current workspace default.
+  // ==========================================
+
+  const getCurrencyLocale = (currency) => {
+    const locales = {
+      KES: "en-KE",
+      USD: "en-US",
+      EUR: "en-IE",
+      GBP: "en-GB",
+    };
+
+    return locales[currency] || "en-KE";
+  };
+
   const formatCurrency = (amount, currency = "KES") =>
-    new Intl.NumberFormat("en-KE", {
+    new Intl.NumberFormat(getCurrencyLocale(currency), {
       style: "currency",
       currency,
       maximumFractionDigits: 2,
     }).format(Number(amount) || 0);
 
-  // Format stored dates without shifting them between time zones.
+  // ==========================================
+  // DATE FORMATTING
+  // Uses the date format saved in workspace
+  // settings without shifting date-only values.
+  // ==========================================
+
   const formatDate = (dateString) => {
     if (!dateString) return "Not specified";
 
-    return new Date(`${dateString}T00:00:00`).toLocaleDateString(
-      "en-GB",
-      {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }
-    );
+    const datePart = String(dateString).slice(0, 10);
+    const parts = datePart.split("-");
+
+    if (parts.length !== 3) return dateString;
+
+    const [year, month, day] = parts;
+
+    if (!year || !month || !day) return dateString;
+
+    switch (business.dateFormat) {
+      case "MM/DD/YYYY":
+        return `${month}/${day}/${year}`;
+
+      case "YYYY-MM-DD":
+        return `${year}-${month}-${day}`;
+
+      case "DD/MM/YYYY":
+      default:
+        return `${day}/${month}/${year}`;
+    }
   };
+
+  // ==========================================
+  // ==========================================
+  // BUSINESS CONTACT DETAILS
+  // Keeps each contact field independent so
+  // the website cannot be lost in a combined line.
+  // ==========================================
+
+  const businessWebsite = business.website?.trim() || "";
+  const businessEmail = business.businessEmail?.trim() || "";
+  const businessPhone = business.phone?.trim() || "";
 
   // ==========================================
   // PRINT PROPOSAL
@@ -107,6 +180,7 @@ function ProposalPreview({ proposal, onClose }) {
         .save();
     } catch (error) {
       console.error("PDF download failed:", error);
+
       setDownloadError(
         "The PDF could not be generated. Please try again."
       );
@@ -182,7 +256,7 @@ function ProposalPreview({ proposal, onClose }) {
           ref={documentRef}
         >
           <div className="proposal-document-topline">
-            <span>ENQUIRYFLOW</span>
+            <span>{businessName}</span>
             <span>BUSINESS PROPOSAL</span>
           </div>
 
@@ -249,13 +323,35 @@ function ProposalPreview({ proposal, onClose }) {
             )}
           </section>
 
-          {/* Document footer */}
+                    {/* ==========================================
+              DOCUMENT FOOTER
+              Displays each configured business contact
+              detail independently, including its website.
+          ========================================== */}
+
           <footer className="proposal-document-footer">
-            <div>
-              <strong>{proposal.reference}</strong>
-              <span>
-                This document was prepared using EnquiryFlow.
-              </span>
+            <div className="proposal-document-footer-business">
+              <strong>{businessName}</strong>
+
+              {businessEmail && (
+                <span>{businessEmail}</span>
+              )}
+
+              {businessPhone && (
+                <span>{businessPhone}</span>
+              )}
+
+              {businessWebsite && (
+                <a
+                  href={businessWebsite}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {businessWebsite}
+                </a>
+              )}
+
+              <span>{proposal.reference}</span>
             </div>
 
             <span>End of proposal</span>

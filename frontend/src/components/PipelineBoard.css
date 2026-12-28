@@ -1,7 +1,7 @@
 /* ==========================================
    PIPELINE BOARD - CALM SPEED KANBAN
-   Theme-aware five-stage sales pipeline.
-   Preserves the existing drag-and-drop layout.
+   Theme-aware five-stage opportunity tracker.
+   Independent column scrolling and drag auto-scroll.
 ========================================== */
 
 /* ==========================================
@@ -18,7 +18,9 @@
 
 /* ==========================================
    HORIZONTAL PIPELINE BOARD
-   Five columns remain scrollable on smaller screens.
+   Horizontal scrolling remains available on
+   smaller screens without affecting vertical
+   scrolling inside individual columns.
 ========================================== */
 
 .pipeline-board {
@@ -43,11 +45,16 @@
 
 /* ==========================================
    PIPELINE STAGE COLUMNS
+   Columns grow naturally until reaching their
+   maximum working height.
 ========================================== */
 
 .pipeline-column {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   min-height: 330px;
+  max-height: min(720px, calc(100vh - 250px));
   padding: 13px;
   border: 1px solid var(--line);
   border-radius: 17px;
@@ -68,6 +75,7 @@
 
 /* ==========================================
    COLUMN HEADINGS AND COUNTS
+   These stay outside the scrolling content.
 ========================================== */
 
 .pipeline-column-heading {
@@ -75,6 +83,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 7px;
+  flex-shrink: 0;
 }
 
 .pipeline-column-heading>div {
@@ -112,11 +121,11 @@
 
 /* ==========================================
    STAGE PROGRESS ACCENTS
-   Each stage retains its own visual identity.
 ========================================== */
 
 .pipeline-column-rule {
   height: 3px;
+  flex-shrink: 0;
   margin: 12px 0 13px;
   border-radius: 4px;
   background: var(--line-strong);
@@ -140,6 +149,37 @@
 
 .stage-converted .pipeline-column-rule {
   background: linear-gradient(90deg, #22ad7d, #a4e6cb);
+}
+
+/* ==========================================
+   INDEPENDENT COLUMN SCROLLING
+   Each stage has its own vertical scroll area.
+   Other columns remain stationary when scrolling.
+========================================== */
+
+.pipeline-column-content {
+  flex: 0 1 auto;
+  min-height: 205px;
+  max-height: min(620px, calc(100vh - 320px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 3px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.pipeline-column-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pipeline-column-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pipeline-column-content::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--line-strong);
 }
 
 /* ==========================================
@@ -225,7 +265,7 @@
 
 /* ==========================================
    RESPONSIVE PIPELINE LAYOUT
-   Keep all five stages accessible through scrolling.
+   All five stages remain accessible.
 ========================================== */
 
 @media (max-width: 900px) {
@@ -251,6 +291,11 @@
 
   .pipeline-column {
     min-height: 300px;
+    max-height: calc(100vh - 190px);
+  }
+
+  .pipeline-column-content {
+    max-height: calc(100vh - 260px);
   }
 
   .pipeline-hint {

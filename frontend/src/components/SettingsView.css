@@ -1,13 +1,12 @@
 /* ==========================================
    SETTINGS VIEW
-   Workspace configuration page layout.
-   Uses shared design tokens for light and
-   dark theme compatibility.
+   Main workspace configuration layout.
+   Uses shared light and dark theme tokens.
 ========================================== */
 
 .settings-view {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 30px 34px 54px;
     color: var(--ink);
@@ -63,13 +62,29 @@
 }
 
 /* ==========================================
-   SETTINGS PAGE LAYOUT
+   TWO-COLUMN SETTINGS LAYOUT
+   Left: workspace overview.
+   Right: editable settings and shared actions.
 ========================================== */
 
 .settings-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+    grid-template-columns: minmax(245px, 0.78fr) minmax(0, 1.65fr);
     align-items: start;
+    gap: 20px;
+}
+
+.settings-sidebar {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.settings-main {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
     gap: 18px;
 }
 
@@ -81,6 +96,10 @@
     background: var(--surface);
     box-shadow: var(--shadow-sm);
 }
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
 
 .settings-panel-heading {
     display: flex;
@@ -120,7 +139,78 @@
 }
 
 /* ==========================================
-   WORKSPACE PROFILE FORM
+   WORKSPACE OVERVIEW
+   Displays a compact summary of saved settings.
+========================================== */
+
+.settings-workspace-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.settings-workspace-avatar {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: #ffffff;
+    background: #526ff0;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.settings-workspace-identity div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.settings-workspace-identity strong {
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.settings-workspace-identity div span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.settings-overview-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.settings-overview-detail:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.settings-overview-detail span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.settings-overview-detail strong {
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   SETTINGS FORM
 ========================================== */
 
 .settings-form {
@@ -150,10 +240,12 @@
 }
 
 .settings-field input,
-.settings-field textarea {
+.settings-field textarea,
+.settings-field select {
     width: 100%;
     min-width: 0;
-    padding: 11px 12px;
+    min-height: 42px;
+    padding: 10px 12px;
     border: 1px solid var(--field-border);
     border-radius: 8px;
     outline: none;
@@ -165,10 +257,6 @@
         border-color 0.18s ease,
         box-shadow 0.18s ease,
         background-color 0.18s ease;
-}
-
-.settings-field input {
-    min-height: 40px;
 }
 
 .settings-field textarea {
@@ -183,12 +271,14 @@
 }
 
 .settings-field input:hover,
-.settings-field textarea:hover {
+.settings-field textarea:hover,
+.settings-field select:hover {
     border-color: var(--line-strong);
 }
 
 .settings-field input:focus,
-.settings-field textarea:focus {
+.settings-field textarea:focus,
+.settings-field select:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
@@ -200,101 +290,22 @@
 }
 
 /* ==========================================
-   FORM FEEDBACK
+   REGIONAL PREFERENCES
 ========================================== */
 
-.settings-feedback {
-    padding: 11px 12px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-.settings-feedback-success {
-    border-color: rgba(24, 168, 121, 0.2);
-    color: #16845f;
-    background: rgba(24, 168, 121, 0.08);
-}
-
-.settings-feedback-error {
-    border-color: rgba(223, 101, 116, 0.22);
-    color: #c64f60;
-    background: rgba(223, 101, 116, 0.08);
-}
-
-:root[data-theme="dark"] .settings-feedback-success {
-    color: #70dcb5;
-}
-
-:root[data-theme="dark"] .settings-feedback-error {
-    color: #ff929c;
-}
-
-/* ==========================================
-   FORM ACTIONS
-========================================== */
-
-.settings-form-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 5px;
-}
-
-.settings-reset-button,
-.settings-save-button {
-    min-height: 38px;
-    padding: 0 15px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 650;
+.settings-main .settings-field select {
+    min-height: 44px;
     cursor: pointer;
-    transition:
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        transform 0.18s ease;
 }
 
-.settings-reset-button {
-    border: 1px solid var(--line);
-    color: var(--muted);
-    background: var(--surface);
-}
-
-.settings-reset-button:hover {
-    border-color: var(--line-strong);
-    color: var(--ink);
-    background: var(--surface-hover);
-}
-
-.settings-save-button {
-    border: 1px solid var(--accent);
-    color: #ffffff;
-    background: #526ff0;
-}
-
-:root[data-theme="dark"] .settings-save-button {
-    color: #101116;
-    background: #a3adff;
-    border-color: #a3adff;
-}
-
-.settings-save-button:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
+.settings-field select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 /* ==========================================
    APPEARANCE OPTIONS
 ========================================== */
-
-.appearance-panel {
-    grid-column: 2;
-    grid-row: 1;
-}
 
 .appearance-options {
     display: flex;
@@ -438,30 +449,25 @@
    ABOUT THIS WORKSPACE
 ========================================== */
 
-.settings-about-panel {
-    grid-column: 2;
-    grid-row: 2;
-}
-
 .settings-about-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
     padding: 13px 0;
     border-bottom: 1px solid var(--line);
 }
 
 .settings-about-row span {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .settings-about-row strong {
+    overflow-wrap: anywhere;
     color: var(--ink);
     font-size: 11px;
     font-weight: 650;
-    text-align: right;
 }
 
 .settings-about-note {
@@ -469,6 +475,105 @@
     color: var(--subtle);
     font-size: 10px;
     line-height: 1.7;
+}
+
+/* ==========================================
+   SHARED SETTINGS FEEDBACK
+========================================== */
+
+.settings-feedback {
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.settings-feedback-success {
+    border-color: rgba(24, 168, 121, 0.2);
+    color: #16845f;
+    background: rgba(24, 168, 121, 0.08);
+}
+
+.settings-feedback-error {
+    border-color: rgba(223, 101, 116, 0.22);
+    color: #c64f60;
+    background: rgba(223, 101, 116, 0.08);
+}
+
+:root[data-theme="dark"] .settings-feedback-success {
+    color: #70dcb5;
+}
+
+:root[data-theme="dark"] .settings-feedback-error {
+    color: #ff929c;
+}
+
+/* ==========================================
+   GLOBAL SETTINGS ACTIONS
+   The single save/reset area at the bottom
+   of all editable settings.
+========================================== */
+
+.settings-global-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.settings-reset-button,
+.settings-save-button {
+    min-height: 40px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.settings-reset-button {
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: var(--surface);
+}
+
+.settings-reset-button:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    color: var(--ink);
+    background: var(--surface-hover);
+}
+
+.settings-save-button {
+    border: 1px solid var(--accent);
+    color: #ffffff;
+    background: #526ff0;
+}
+
+:root[data-theme="dark"] .settings-save-button {
+    border-color: #a3adff;
+    color: #101116;
+    background: #a3adff;
+}
+
+.settings-save-button:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.settings-global-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* ==========================================
@@ -484,14 +589,14 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .appearance-panel,
-    .settings-about-panel {
-        grid-column: 1;
-        grid-row: auto;
+    .settings-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
     }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 620px) {
     .settings-view {
         padding: 22px 16px 38px;
     }
@@ -504,6 +609,10 @@
         font-size: 24px;
     }
 
+    .settings-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .settings-panel {
         padding: 18px 15px;
     }
@@ -513,7 +622,7 @@
         gap: 17px;
     }
 
-    .settings-form-actions {
+    .settings-global-actions {
         align-items: stretch;
     }
 

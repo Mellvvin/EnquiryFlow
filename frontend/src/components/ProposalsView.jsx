@@ -7,7 +7,7 @@ import ProposalPreview from "./ProposalPreview";
 const API_URL = "http://localhost:5000/api";
 
 // ==========================================
-// PROPOSAL CONSTANTS AND HELPERS
+// PROPOSAL CONSTANTS AND DEFAULT SETTINGS
 // ==========================================
 
 const PROPOSAL_STATUSES = [
@@ -20,6 +20,22 @@ const PROPOSAL_STATUSES = [
 
 const CURRENCIES = ["KES", "USD", "EUR", "GBP"];
 
+const DEFAULT_WORKSPACE_SETTINGS = {
+  businessName: "",
+  businessEmail: "",
+  businessPhone: "",
+  businessWebsite: "",
+  businessDescription: "",
+  defaultCurrency: "KES",
+  timezone: "Africa/Nairobi",
+  dateFormat: "DD/MM/YYYY",
+};
+
+// ==========================================
+// DATE AND CURRENCY HELPERS
+// ==========================================
+
+// Return today's date in local YYYY-MM-DD format.
 const getLocalDate = () => {
   const now = new Date();
   const year = now.getFullYear();
@@ -29,15 +45,16 @@ const getLocalDate = () => {
   return `${year}-${month}-${day}`;
 };
 
-const EMPTY_FORM = {
+// Create a fresh proposal form using the workspace currency.
+const createEmptyForm = (currency = "KES") => ({
   enquiry: "",
   title: "",
   amount: "",
-  currency: "KES",
+  currency,
   description: "",
   issueDate: getLocalDate(),
   validUntil: "",
-};
+});
 
 // Determine the displayed status without changing the database.
 const getEffectiveStatus = (proposal) => {
@@ -52,24 +69,52 @@ const getEffectiveStatus = (proposal) => {
   return proposal.status;
 };
 
+// Select a suitable number-formatting locale for each currency.
+const getCurrencyLocale = (currency) => {
+  const locales = {
+    KES: "en-KE",
+    USD: "en-US",
+    EUR: "en-IE",
+    GBP: "en-GB",
+  };
+
+  return locales[currency] || "en-KE";
+};
+
+// Format proposal amounts using the currency stored on each proposal.
 const formatCurrency = (amount, currency = "KES") => {
-  return new Intl.NumberFormat("en-KE", {
+  return new Intl.NumberFormat(getCurrencyLocale(currency), {
     style: "currency",
     currency,
     maximumFractionDigits: 2,
   }).format(Number(amount) || 0);
 };
 
-const formatDate = (dateString) => {
+// Apply the saved workspace date-format preference.
+// Date-only values are split directly to avoid timezone shifts.
+const formatDate = (dateString, dateFormat = "DD/MM/YYYY") => {
   if (!dateString) return "Not set";
 
-  const date = new Date(`${dateString}T00:00:00`);
+  const datePart = String(dateString).slice(0, 10);
+  const parts = datePart.split("-");
 
-  return date.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+  if (parts.length !== 3) return dateString;
+
+  const [year, month, day] = parts;
+
+  if (!year || !month || !day) return dateString;
+
+  switch (dateFormat) {
+    case "MM/DD/YYYY":
+      return `${month}/${day}/${year}`;
+
+    case "YYYY-MM-DD":
+      return `${year}-${month}-${day}`;
+
+    case "DD/MM/YYYY":
+    default:
+      return `${day}/${month}/${year}`;
+  }
 };
 
 // ==========================================
@@ -83,11 +128,17 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [showForm, setShowForm] = useState(false);
-    // Proposal editing, filtering and document preview state.
-    const [editingId, setEditingId] = useState(null);
-    const [previewProposal, setPreviewProposal] = useState(null);
-    const [filter, setFilter] = useState("All");
-    const [form, setForm] = useState(EMPTY_FORM);
+
+  // Proposal editing, filtering and document preview state.
+  const [editingId, setEditingId] = useState(null);
+  const [previewProposal, setPreviewProposal] = useState(null);
+  const [filter, setFilter] = useState("All");
+  const [form, setForm] = useState(() => createEmptyForm());
+
+  // Saved business identity and regional preferences.
+  const [workspaceSettings, setWorkspaceSettings] = useState(
+    DEFAULT_WORKSPACE_SETTINGS
+  );
 
   // ==========================================
   // LOAD PROPOSALS
@@ -113,8 +164,39 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
     }
   };
 
+  // ==========================================
+  // LOAD WORKSPACE SETTINGS
+  // Retrieves the business identity and regional
+  // preferences saved in the MongoDB workspace.
+  // ==========================================
+
+  const fetchWorkspaceSettings = async () => {
+    try {
+      const response = await fetch(`${API_URL}/settings`);
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Could not load workspace settings."
+        );
+      }
+
+      const savedSettings = {
+        ...DEFAULT_WORKSPACE_SETTINGS,
+        ...result.data,
+      };
+
+      setWorkspaceSettings(savedSettings);
+    } catch (err) {
+      // Keep the application usable with its defaults
+      // if workspace settings cannot be retrieved.
+      console.error("Could not load workspace settings:", err);
+    }
+  };
+
   useEffect(() => {
     fetchProposals();
+    fetchWorkspaceSettings();
   }, []);
 
   // ==========================================
@@ -130,19 +212,19 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
     }));
   };
 
+  // New proposals inherit the saved workspace currency.
   const openCreateForm = () => {
     setEditingId(null);
 
-    setForm({
-      ...EMPTY_FORM,
-      issueDate: getLocalDate(),
-      validUntil: "",
-    });
+    setForm(
+      createEmptyForm(workspaceSettings.defaultCurrency || "KES")
+    );
 
     setError("");
     setShowForm(true);
   };
 
+  // Editing an existing proposal preserves its original currency.
   const openEditForm = (proposal) => {
     setEditingId(proposal._id);
 
@@ -163,7 +245,10 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
   const closeForm = () => {
     setShowForm(false);
     setEditingId(null);
-    setForm(EMPTY_FORM);
+
+    setForm(
+      createEmptyForm(workspaceSettings.defaultCurrency || "KES")
+    );
   };
 
   // ==========================================
@@ -262,7 +347,6 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
     [proposals]
   );
 
-  
   // ==========================================
   // PROPOSAL SUMMARY
   // Counts statuses without combining currencies.
@@ -284,7 +368,6 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
 
     return { counts };
   }, [proposals, proposalsWithStatus]);
-
 
   const visibleProposals = useMemo(() => {
     if (filter === "All") return proposalsWithStatus;
@@ -336,31 +419,39 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
         <div className="proposal-dates">
           <span>
             <Icon name="calendar" size={14} />
-            Issued: {formatDate(proposal.issueDate)}
+            Issued:{" "}
+            {formatDate(
+              proposal.issueDate,
+              workspaceSettings.dateFormat
+            )}
           </span>
 
           <span>
             <Icon name="clock" size={14} />
-            Valid until: {formatDate(proposal.validUntil)}
+            Valid until:{" "}
+            {formatDate(
+              proposal.validUntil,
+              workspaceSettings.dateFormat
+            )}
           </span>
         </div>
       </div>
 
       <div className="proposal-card-actions">
-  <button
-    type="button"
-    onClick={() =>
-      setPreviewProposal({
-        ...proposal,
-        status: proposal.displayStatus,
-      })
-    }
-  >
-    <Icon name="file-text" size={13} />
-    Preview
-  </button>
+        <button
+          type="button"
+          onClick={() =>
+            setPreviewProposal({
+              ...proposal,
+              status: proposal.displayStatus,
+            })
+          }
+        >
+          <Icon name="file-text" size={13} />
+          Preview
+        </button>
 
-  {proposal.enquiry && (
+        {proposal.enquiry && (
           <button
             type="button"
             onClick={() =>
@@ -382,7 +473,10 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
         </button>
 
         <label className="proposal-status-control">
-          <span className="visually-hidden">Change proposal status</span>
+          <span className="visually-hidden">
+            Change proposal status
+          </span>
+
           <select
             value={proposal.displayStatus}
             onChange={(event) =>
@@ -605,6 +699,7 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
       {error && !showForm && (
         <div className="proposal-error">
           {error}
+
           <button type="button" onClick={fetchProposals}>
             Retry
           </button>
@@ -624,7 +719,9 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
             onChange={(event) => setFilter(event.target.value)}
             aria-label="Filter proposals"
           >
-            <option value="All">All proposals ({summary.counts.All})</option>
+            <option value="All">
+              All proposals ({summary.counts.All})
+            </option>
 
             {PROPOSAL_STATUSES.map((status) => (
               <option key={status} value={status}>
@@ -657,16 +754,17 @@ function ProposalsView({ enquiries, onSelectEnquiry }) {
             </p>
           </div>
         )}
-            </section>
+      </section>
 
       {/* ==========================================
           PROPOSAL DOCUMENT PREVIEW
-          Opens the selected proposal as a printable
-          client-facing document.
+          Passes saved workspace identity and regional
+          preferences into the client-facing document.
       ========================================== */}
       {previewProposal && (
         <ProposalPreview
           proposal={previewProposal}
+          workspaceSettings={workspaceSettings}
           onClose={() => setPreviewProposal(null)}
         />
       )}
