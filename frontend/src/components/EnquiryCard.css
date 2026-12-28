@@ -1,38 +1,217 @@
 /* ==========================================
-   ENQUIRY CARD - POLISHED PIPELINE TILES
+   ENQUIRY CARD - THEME-AWARE PIPELINE TILES
+   Draggable lead cards and loading skeletons.
+========================================== */
+
+/* ==========================================
+   PIPELINE LEAD CARD
 ========================================== */
 
 .pipeline-lead-card {
-  position: relative; margin-bottom: 10px; padding: 14px;
-  border: 1px solid #e5eaf3; border-radius: 14px; color: #34425a;
-  background: #fff; box-shadow: 0 4px 12px rgba(27,43,75,.035);
-  cursor: grab; outline: none;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, opacity .2s ease;
+  position: relative;
+  margin-bottom: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  outline: none;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    border-color .2s ease,
+    background .2s ease,
+    opacity .2s ease;
 }
-.pipeline-lead-card:hover, .pipeline-lead-card:focus-visible {
-  transform: translateY(-3px); border-color: #cbd5ff;
-  box-shadow: 0 11px 22px rgba(49,67,128,.1);
+
+.pipeline-lead-card:hover,
+.pipeline-lead-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: var(--shadow-md);
 }
-.pipeline-lead-card:active { cursor: grabbing; }
-.pipeline-lead-card.card-dragging { opacity: .48; transform: rotate(1.5deg) scale(.97); }
-.pipeline-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.pipeline-lead-card .contact-avatar { width: 34px; height: 34px; border-radius: 11px; }
-.pipeline-lead-card > strong { display: block; margin-bottom: 4px; color: #26354e; font-size: 11px; font-weight: 800; line-height: 1.4; }
-.pipeline-lead-card > small { display: block; margin-bottom: 9px; color: #8c98aa; font-size: 10px; }
-.pipeline-card-service { display: inline-block; max-width: 100%; padding: 5px 7px; overflow: hidden; border-radius: 7px; color: #6877bd; background: #f1f3ff; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; font-weight: 650; }
-.drag-indicator { display: grid; place-items: center; color: #a8b2c2; cursor: grab; }
-.pipeline-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; padding-top: 10px; border-top: 1px solid #f0f2f7; color: #6579df; font-size: 9px; font-weight: 750; }
-.pipeline-card-footer svg { transition: transform .2s ease; }
-.pipeline-lead-card:hover .pipeline-card-footer svg { transform: translate(2px,-2px); }
-.skeleton-card { cursor: default; pointer-events: none; }
-.skeleton-card:hover { transform: none; box-shadow: 0 4px 12px rgba(27,43,75,.035); border-color: #e5eaf3; }
-.skeleton-shimmer { background: linear-gradient(100deg,#edf0f6 20%,#f9faff 45%,#edf0f6 70%); background-size: 220% 100%; animation: skeleton-wave 1.35s linear infinite; border-radius: 7px; }
-.skeleton-avatar { width: 34px; height: 34px; border-radius: 11px; }
-.skeleton-drag { width: 20px; height: 17px; }
-.skeleton-line { height: 9px; margin-bottom: 10px; }
-.skeleton-name { width: 68%; height: 11px; }
-.skeleton-company { width: 88%; }
-.skeleton-service { width: 55%; }
-.skeleton-footer { width: 40%; height: 8px; margin: 0; }
-@keyframes skeleton-wave { from { background-position: 100% 0; } to { background-position: -120% 0; } }
-@media (prefers-reduced-motion: reduce) { .skeleton-shimmer { animation: none; } }
+
+.pipeline-lead-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pipeline-lead-card:active {
+  cursor: grabbing;
+}
+
+.pipeline-lead-card.card-dragging {
+  opacity: .48;
+  transform: rotate(1.5deg) scale(.97);
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.pipeline-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pipeline-lead-card .contact-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+.pipeline-lead-card>strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.pipeline-lead-card>small {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Service label retains a restrained accent. */
+
+.pipeline-card-service {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 7px;
+  overflow: hidden;
+  border-radius: 7px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.drag-indicator {
+  display: grid;
+  place-items: center;
+  color: var(--subtle);
+  cursor: grab;
+}
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.pipeline-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.pipeline-card-footer svg {
+  transition: transform .2s ease;
+}
+
+.pipeline-lead-card:hover .pipeline-card-footer svg {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================
+   LOADING SKELETON CARD
+========================================== */
+
+.skeleton-card {
+  cursor: default;
+  pointer-events: none;
+}
+
+.skeleton-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  border-color: var(--line);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(100deg,
+      var(--surface-hover) 20%,
+      var(--surface-soft) 45%,
+      var(--surface-hover) 70%);
+  background-size: 220% 100%;
+  animation: skeleton-wave 1.35s linear infinite;
+  border-radius: 7px;
+}
+
+.skeleton-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+.skeleton-drag {
+  width: 20px;
+  height: 17px;
+}
+
+.skeleton-line {
+  height: 9px;
+  margin-bottom: 10px;
+}
+
+.skeleton-name {
+  width: 68%;
+  height: 11px;
+}
+
+.skeleton-company {
+  width: 88%;
+}
+
+.skeleton-service {
+  width: 55%;
+}
+
+.skeleton-footer {
+  width: 40%;
+  height: 8px;
+  margin: 0;
+}
+
+@keyframes skeleton-wave {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+
+  .pipeline-lead-card,
+  .pipeline-card-footer svg {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   END ENQUIRY CARD STYLES
+========================================== */

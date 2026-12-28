@@ -1,25 +1,172 @@
 /* ==========================================
-   ENQUIRY DETAILS - TABS AND ACTIVITY
+   ENQUIRY DETAILS - THEME-AWARE TABS
+   Activity history, notes and enquiry details.
 ========================================== */
 
-.details-tabs { display: flex; gap: 5px; margin: 19px 0 17px; overflow-x: auto; border-bottom: 1px solid #edf0f5; }
-.details-tab { position: relative; flex: 0 0 auto; padding: 11px 13px; border: 0; color: #8793a6; background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; transition: color .2s ease; }
-.details-tab::after { content: ""; position: absolute; right: 12px; bottom: -1px; left: 12px; height: 2px; border-radius: 3px; background: transparent; transition: background .2s ease; }
-.details-tab:hover, .details-tab.active { color: #586fe0; }
-.details-tab.active::after { background: #6579ed; }
-.history-section h3, .notes-panel h3 { margin: 0 0 13px; color: #34435c; font: 800 13px "Manrope",sans-serif; }
-.history-timeline { max-height: 290px; overflow: auto; padding: 3px 10px 3px 2px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cbd4e4 transparent; }
-.history-timeline::-webkit-scrollbar { width: 5px; }.history-timeline::-webkit-scrollbar-thumb { border-radius: 8px; background: #cbd4e4; }
-.history-entry { position: relative; display: flex; gap: 12px; padding: 0 0 19px 2px; }
-.history-entry:not(:last-child)::before { content: ""; position: absolute; top: 13px; bottom: 0; left: 6px; width: 1px; background: #e5eaf3; }
-.history-dot { z-index: 1; width: 10px; height: 10px; flex: 0 0 auto; margin-top: 3px; border: 2px solid #fff; border-radius: 50%; background: #7184ed; box-shadow: 0 0 0 3px #edf0ff; }
-.history-entry strong { display: block; color: #46546b; font-size: 11px; line-height: 1.5; }
-.history-entry small { display: block; margin-top: 5px; color: #9aa5b5; font-size: 10px; }
-.history-empty { padding: 20px; border: 1px dashed #e1e7f0; border-radius: 12px; color: #8b97a9; background: #fafbfe; text-align: center; font-size: 11px; line-height: 1.6; }
-.activity-more-button { margin-top: 9px; padding: 8px 0; border: 0; color: #5e73df; background: transparent; font-size: 11px; font-weight: 750; cursor: pointer; }
-.activity-more-button:hover { text-decoration: underline; }
-.notes-panel { padding: 10px 0 15px; }
-.notes-panel p { margin: 0; padding: 14px; border: 1px solid #edf0f5; border-radius: 12px; color: #68768b; background: #fafbfe; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* ==========================================
+   DETAILS NAVIGATION TABS
+========================================== */
+
+.details-tabs {
+   display: flex;
+   gap: 5px;
+   margin: 19px 0 17px;
+   overflow-x: auto;
+   border-bottom: 1px solid var(--line);
+}
+
+.details-tab {
+   position: relative;
+   flex: 0 0 auto;
+   padding: 11px 13px;
+   border: 0;
+   color: var(--muted);
+   background: transparent;
+   font-size: 11px;
+   font-weight: 700;
+   cursor: pointer;
+   transition: color .2s ease;
+}
+
+.details-tab::after {
+   content: "";
+   position: absolute;
+   right: 12px;
+   bottom: -1px;
+   left: 12px;
+   height: 2px;
+   border-radius: 3px;
+   background: transparent;
+   transition: background .2s ease;
+}
+
+.details-tab:hover,
+.details-tab.active {
+   color: var(--accent);
+}
+
+.details-tab.active::after {
+   background: var(--accent);
+}
+
+/* ==========================================
+   ACTIVITY HISTORY
+========================================== */
+
+.history-section h3,
+.notes-panel h3 {
+   margin: 0 0 13px;
+   color: var(--ink);
+   font: 800 13px "Manrope", sans-serif;
+}
+
+.history-timeline {
+   max-height: 290px;
+   overflow: auto;
+   padding: 3px 10px 3px 2px;
+   overscroll-behavior: contain;
+   scrollbar-width: thin;
+   scrollbar-color: var(--line-strong) transparent;
+}
+
+.history-timeline::-webkit-scrollbar {
+   width: 5px;
+}
+
+.history-timeline::-webkit-scrollbar-thumb {
+   border-radius: 8px;
+   background: var(--line-strong);
+}
+
+.history-entry {
+   position: relative;
+   display: flex;
+   gap: 12px;
+   padding: 0 0 19px 2px;
+}
+
+.history-entry:not(:last-child)::before {
+   content: "";
+   position: absolute;
+   top: 13px;
+   bottom: 0;
+   left: 6px;
+   width: 1px;
+   background: var(--line);
+}
+
+.history-dot {
+   z-index: 1;
+   width: 10px;
+   height: 10px;
+   flex: 0 0 auto;
+   margin-top: 3px;
+   border: 2px solid var(--surface);
+   border-radius: 50%;
+   background: var(--accent);
+   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.history-entry strong {
+   display: block;
+   color: var(--ink);
+   font-size: 11px;
+   line-height: 1.5;
+}
+
+.history-entry small {
+   display: block;
+   margin-top: 5px;
+   color: var(--muted);
+   font-size: 10px;
+}
+
+.history-empty {
+   padding: 20px;
+   border: 1px dashed var(--line-strong);
+   border-radius: 12px;
+   color: var(--muted);
+   background: var(--surface-soft);
+   text-align: center;
+   font-size: 11px;
+   line-height: 1.6;
+}
+
+.activity-more-button {
+   margin-top: 9px;
+   padding: 8px 0;
+   border: 0;
+   color: var(--accent);
+   background: transparent;
+   font-size: 11px;
+   font-weight: 750;
+   cursor: pointer;
+}
+
+.activity-more-button:hover {
+   text-decoration: underline;
+}
+
+/* ==========================================
+   ENQUIRY NOTES
+========================================== */
+
+.notes-panel {
+   padding: 10px 0 15px;
+}
+
+.notes-panel p {
+   margin: 0;
+   padding: 14px;
+   border: 1px solid var(--line);
+   border-radius: 12px;
+   color: var(--ink);
+   background: var(--surface-soft);
+   font-size: 12px;
+   line-height: 1.7;
+   white-space: pre-wrap;
+   overflow-wrap: anywhere;
+}
 
 /* ==========================================
    FOLLOW-UP MANAGEMENT
@@ -29,9 +176,9 @@
 .follow-up-section {
    margin-top: 20px;
    padding: 17px;
-   border: 1px solid #e9edf5;
+   border: 1px solid var(--line);
    border-radius: 13px;
-   background: #fafbfe;
+   background: var(--surface-soft);
 }
 
 .follow-up-heading {
@@ -43,13 +190,13 @@
 
 .follow-up-heading h3 {
    margin: 0;
-   color: #34435c;
+   color: var(--ink);
    font: 800 13px "Manrope", sans-serif;
 }
 
 .follow-up-heading p {
    margin: 5px 0 0;
-   color: #8b97a9;
+   color: var(--muted);
    font-size: 11px;
 }
 
@@ -59,8 +206,8 @@
    height: 32px;
    place-items: center;
    border-radius: 10px;
-   color: #6579ed;
-   background: #edf0ff;
+   color: var(--accent);
+   background: color-mix(in srgb, var(--accent) 12%, var(--surface));
    font-size: 18px;
 }
 
@@ -69,7 +216,7 @@
    flex-direction: column;
    gap: 7px;
    margin-bottom: 14px;
-   color: #58677e;
+   color: var(--ink);
    font-size: 11px;
    font-weight: 750;
 }
@@ -79,19 +226,36 @@
    width: 100%;
    box-sizing: border-box;
    padding: 11px 12px;
-   border: 1px solid #e2e7f0;
+   border: 1px solid var(--field-border);
    border-radius: 9px;
    outline: none;
-   color: #34435c;
-   background: #fff;
+   color: var(--ink);
+   background: var(--field-bg);
    font: 500 12px "Manrope", sans-serif;
-   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+   transition:
+      border-color .2s ease,
+      box-shadow .2s ease,
+      background .2s ease;
 }
 
 .follow-up-field input:focus,
 .follow-up-field textarea:focus {
-   border-color: #8494ed;
-   box-shadow: 0 0 0 3px #edf0ff;
+   border-color: var(--accent);
+   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.follow-up-field input::placeholder,
+.follow-up-field textarea::placeholder {
+   color: var(--subtle);
+   opacity: 1;
+}
+
+.follow-up-field input {
+   color-scheme: light;
+}
+
+:root[data-theme="dark"] .follow-up-field input {
+   color-scheme: dark;
 }
 
 .follow-up-field textarea {
@@ -107,11 +271,11 @@
 }
 
 .follow-up-message.error {
-   color: #c34c58;
+   color: #d96c79;
 }
 
 .follow-up-message.success {
-   color: #26835d;
+   color: #36ad80;
 }
 
 .follow-up-actions {
@@ -120,8 +284,10 @@
 }
 
 .follow-up-actions button:disabled {
-   opacity: 0.65;
+   opacity: .65;
    cursor: not-allowed;
 }
 
-/* END FOLLOW-UP MANAGEMENT */
+/* ==========================================
+   END ENQUIRY DETAILS STYLES
+========================================== */

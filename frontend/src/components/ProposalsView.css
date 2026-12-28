@@ -1,20 +1,21 @@
 /* ==========================================
    PROPOSALS PAGE
-   ========================================== */
+   Main workspace layout and theme-aware text.
+========================================== */
 
 .proposals-page {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    padding: 28px 32px 40px;
     width: 100%;
     min-width: 0;
-    color: var(--text-primary, #202b3c);
+    padding: 28px 32px 40px;
+    color: var(--ink);
 }
 
 /* ==========================================
    PAGE HEADER
-   ========================================== */
+========================================== */
 
 .proposals-header {
     display: flex;
@@ -28,7 +29,7 @@
 .proposal-list-header>div>span {
     display: block;
     margin-bottom: 8px;
-    color: var(--text-muted, #8792a2);
+    color: var(--muted);
     font-size: 10px;
     font-weight: 750;
     letter-spacing: 1.3px;
@@ -36,6 +37,7 @@
 
 .proposals-header h2 {
     margin: 0;
+    color: var(--ink);
     font-size: 27px;
     font-weight: 750;
     letter-spacing: -0.8px;
@@ -43,14 +45,15 @@
 
 .proposals-header p {
     margin: 8px 0 0;
-    color: var(--text-muted, #7d8999);
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
 }
 
 /* ==========================================
    SHARED BUTTONS
-   ========================================== */
+   Primary actions retain the EnquiryFlow accent.
+========================================== */
 
 .proposal-primary-button,
 .proposal-secondary-button {
@@ -64,17 +67,21 @@
     font-size: 12px;
     font-weight: 650;
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .proposal-primary-button {
-    border: 1px solid var(--accent, #5268d9);
-    background: var(--accent, #5268d9);
+    border: 1px solid var(--accent);
+    background: var(--accent);
     color: #fff;
 }
 
 .proposal-primary-button:hover {
-    background: var(--accent-hover, #4055c5);
+    background: var(--accent-hover, var(--accent));
     transform: translateY(-1px);
 }
 
@@ -85,18 +92,19 @@
 }
 
 .proposal-secondary-button {
-    border: 1px solid var(--border, #e5e9f0);
-    background: var(--surface, #fff);
-    color: var(--text-primary, #344054);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
 }
 
 .proposal-secondary-button:hover {
-    background: var(--surface-hover, #f5f7fa);
+    border-color: var(--line-strong);
+    background: var(--surface-hover);
 }
 
 /* ==========================================
    SUMMARY CARDS
-   ========================================== */
+========================================== */
 
 .proposal-summary {
     display: grid;
@@ -110,20 +118,21 @@
     gap: 12px;
     min-width: 0;
     padding: 19px 20px;
-    border: 1px solid var(--border, #e8ebf1);
+    border: 1px solid var(--line);
     border-radius: 12px;
-    background: var(--surface, #fff);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm, none);
 }
 
 .proposal-summary article span {
-    color: var(--text-muted, #7e8998);
+    color: var(--muted);
     font-size: 11px;
     font-weight: 550;
 }
 
 .proposal-summary article strong {
     overflow-wrap: anywhere;
-    color: var(--text-primary, #202b3c);
+    color: var(--ink);
     font-size: 24px;
     font-weight: 750;
     letter-spacing: -0.7px;
@@ -131,14 +140,14 @@
 
 /* ==========================================
    PROPOSAL FORM
-   ========================================== */
+========================================== */
 
 .proposal-form {
     padding: 24px;
-    border: 1px solid var(--border, #e5e9f0);
+    border: 1px solid var(--line);
     border-radius: 13px;
-    background: var(--surface, #fff);
-    box-shadow: 0 5px 20px rgba(20, 35, 60, 0.035);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm, none);
 }
 
 .proposal-form-heading {
@@ -151,6 +160,7 @@
 
 .proposal-form-heading h3 {
     margin: 0;
+    color: var(--ink);
     font-size: 18px;
     font-weight: 700;
 }
@@ -158,18 +168,21 @@
 .proposal-close-button {
     display: grid;
     place-items: center;
+    flex-shrink: 0;
     width: 32px;
     height: 32px;
-    border: 1px solid var(--border, #e5e9f0);
+    border: 1px solid var(--line);
     border-radius: 8px;
-    background: transparent;
-    color: var(--text-muted, #7e8998);
+    background: var(--surface);
+    color: var(--muted);
     font-size: 23px;
     cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .proposal-close-button:hover {
-    background: var(--surface-hover, #f5f7fa);
+    border-color: var(--line-strong);
+    background: var(--surface-hover);
 }
 
 .proposal-form-grid {
@@ -182,7 +195,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    color: var(--text-secondary, #586579);
+    color: var(--muted);
     font-size: 11px;
     font-weight: 650;
 }
@@ -190,18 +203,22 @@
 .proposal-form-grid input,
 .proposal-form-grid select,
 .proposal-form-grid textarea {
+    box-sizing: border-box;
     width: 100%;
     min-width: 0;
     padding: 11px 12px;
-    border: 1px solid var(--border, #dfe4ec);
+    border: 1px solid var(--field-border);
     border-radius: 8px;
     outline: none;
-    background: var(--input-bg, #fff);
-    color: var(--text-primary, #263244);
+    background: var(--field-bg);
+    color: var(--ink);
     font: inherit;
     font-size: 12px;
     font-weight: 450;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
 }
 
 .proposal-form-grid input,
@@ -214,11 +231,23 @@
     line-height: 1.6;
 }
 
+.proposal-form-grid input::placeholder,
+.proposal-form-grid textarea::placeholder {
+    color: var(--subtle);
+}
+
 .proposal-form-grid input:focus,
 .proposal-form-grid select:focus,
 .proposal-form-grid textarea:focus {
-    border-color: var(--accent, #5268d9);
-    box-shadow: 0 0 0 3px rgba(82, 104, 217, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(82, 104, 217, 0.13);
+}
+
+.proposal-form-grid select option,
+.proposal-list-header select option,
+.proposal-status-control select option {
+    background: var(--surface);
+    color: var(--ink);
 }
 
 .proposal-description-field {
@@ -231,12 +260,17 @@
     gap: 10px;
     margin-top: 22px;
     padding-top: 18px;
-    border-top: 1px solid var(--border, #edf0f4);
+    border-top: 1px solid var(--line);
+}
+
+/* Native date controls should follow the active theme. */
+:root[data-theme="dark"] .proposal-form-grid input {
+    color-scheme: dark;
 }
 
 /* ==========================================
    PROPOSAL ERRORS
-   ========================================== */
+========================================== */
 
 .proposal-error {
     display: flex;
@@ -244,33 +278,46 @@
     justify-content: space-between;
     gap: 12px;
     padding: 12px 14px;
-    border: 1px solid #f1caca;
+    border: 1px solid rgba(190, 65, 65, 0.25);
     border-radius: 8px;
-    background: #fff5f5;
+    background: rgba(190, 65, 65, 0.07);
     color: #b33d3d;
     font-size: 12px;
 }
 
 .proposal-error button {
+    flex-shrink: 0;
     padding: 5px 9px;
-    border: 1px solid #e9b7b7;
+    border: 1px solid rgba(190, 65, 65, 0.3);
     border-radius: 6px;
-    background: #fff;
+    background: var(--surface);
     color: #a83232;
     font-size: 11px;
     cursor: pointer;
 }
 
+:root[data-theme="dark"] .proposal-error {
+    border-color: rgba(239, 105, 105, 0.25);
+    background: rgba(190, 65, 65, 0.12);
+    color: #f0a0a0;
+}
+
+:root[data-theme="dark"] .proposal-error button {
+    border-color: rgba(239, 105, 105, 0.3);
+    background: var(--surface-raised);
+    color: #f0a0a0;
+}
+
 /* ==========================================
    PROPOSAL LIST PANEL
-   ========================================== */
+========================================== */
 
 .proposal-list-panel {
     min-width: 0;
     padding: 22px;
-    border: 1px solid var(--border, #e7eaf0);
+    border: 1px solid var(--line);
     border-radius: 13px;
-    background: var(--surface, #fff);
+    background: var(--surface);
 }
 
 .proposal-list-header {
@@ -283,6 +330,7 @@
 
 .proposal-list-header h3 {
     margin: 0;
+    color: var(--ink);
     font-size: 17px;
     font-weight: 700;
 }
@@ -291,12 +339,18 @@
     max-width: 210px;
     min-height: 37px;
     padding: 0 30px 0 10px;
-    border: 1px solid var(--border, #e1e6ee);
+    border: 1px solid var(--field-border);
     border-radius: 8px;
-    background: var(--surface, #fff);
-    color: var(--text-primary, #344054);
+    background: var(--field-bg);
+    color: var(--ink);
     font-size: 11px;
     outline: none;
+}
+
+.proposal-list-header select:focus,
+.proposal-status-control select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(82, 104, 217, 0.13);
 }
 
 .proposal-list {
@@ -307,20 +361,23 @@
 
 /* ==========================================
    INDIVIDUAL PROPOSAL CARD
-   ========================================== */
+========================================== */
 
 .proposal-card {
     min-width: 0;
     padding: 19px;
-    border: 1px solid var(--border, #e8ebf1);
+    border: 1px solid var(--line);
     border-radius: 11px;
-    background: var(--surface, #fff);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: var(--surface-raised, var(--surface));
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .proposal-card:hover {
-    border-color: #cfd6e5;
-    box-shadow: 0 5px 16px rgba(20, 35, 60, 0.04);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-sm, none);
 }
 
 .proposal-card-top {
@@ -337,17 +394,22 @@
 }
 
 .proposal-reference span {
-    color: var(--text-muted, #929baa);
+    color: var(--subtle);
     font-size: 9px;
     font-weight: 750;
     letter-spacing: 1px;
 }
 
 .proposal-reference strong {
-    color: var(--text-secondary, #667085);
+    color: var(--muted);
     font-size: 11px;
     font-weight: 650;
 }
+
+/* ==========================================
+   PROPOSAL STATUS BADGES
+   Semantic colours remain meaningful in both themes.
+========================================== */
 
 .proposal-status {
     display: inline-flex;
@@ -355,8 +417,8 @@
     justify-content: center;
     padding: 5px 10px;
     border-radius: 20px;
-    background: #f0f2f5;
-    color: #626d7c;
+    background: var(--surface-soft);
+    color: var(--muted);
     font-size: 10px;
     font-weight: 700;
 }
@@ -382,13 +444,39 @@
     color: #b74a43;
 }
 
+/* Muted status treatments for dark mode. */
+:root[data-theme="dark"] .proposal-status.draft {
+    background: #292b31;
+    color: #c0c3cc;
+}
+
+:root[data-theme="dark"] .proposal-status.sent {
+    background: rgba(73, 120, 215, 0.18);
+    color: #9bbaff;
+}
+
+:root[data-theme="dark"] .proposal-status.accepted {
+    background: rgba(51, 155, 96, 0.17);
+    color: #8bd4a7;
+}
+
+:root[data-theme="dark"] .proposal-status.rejected,
+:root[data-theme="dark"] .proposal-status.expired {
+    background: rgba(190, 65, 65, 0.16);
+    color: #efa09a;
+}
+
+/* ==========================================
+   PROPOSAL CARD CONTENT
+========================================== */
+
 .proposal-card-content {
     padding: 16px 0;
 }
 
 .proposal-card-content h3 {
     margin: 0;
-    color: var(--text-primary, #263244);
+    color: var(--ink);
     font-size: 16px;
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -396,21 +484,22 @@
 
 .proposal-client {
     margin: 7px 0 13px;
-    color: var(--text-muted, #7c8797);
+    color: var(--muted);
     font-size: 11px;
 }
 
 .proposal-amount {
     display: block;
-    color: var(--text-primary, #263244);
+    color: var(--ink);
     font-size: 21px;
     font-weight: 750;
     letter-spacing: -0.4px;
+    overflow-wrap: anywhere;
 }
 
 .proposal-description {
     margin: 12px 0 0;
-    color: var(--text-secondary, #697586);
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.65;
     white-space: pre-wrap;
@@ -428,9 +517,13 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: var(--text-muted, #7d8999);
+    color: var(--subtle);
     font-size: 10px;
 }
+
+/* ==========================================
+   PROPOSAL CARD ACTIONS
+========================================== */
 
 .proposal-card-actions {
     display: flex;
@@ -438,23 +531,29 @@
     align-items: center;
     gap: 8px;
     padding-top: 14px;
-    border-top: 1px solid var(--border, #edf0f4);
+    border-top: 1px solid var(--line);
 }
 
 .proposal-card-actions>button {
     min-height: 32px;
     padding: 0 11px;
-    border: 1px solid var(--border, #e3e7ee);
+    border: 1px solid var(--line);
     border-radius: 7px;
-    background: var(--surface, #fff);
-    color: var(--text-secondary, #586579);
+    background: var(--surface);
+    color: var(--muted);
     font-size: 10px;
     font-weight: 600;
     cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
 .proposal-card-actions>button:hover {
-    background: var(--surface-hover, #f5f7fa);
+    border-color: var(--line-strong);
+    background: var(--surface-hover);
+    color: var(--ink);
 }
 
 .proposal-status-control {
@@ -465,13 +564,17 @@
     min-height: 32px;
     max-width: 130px;
     padding: 0 25px 0 9px;
-    border: 1px solid var(--border, #e3e7ee);
+    border: 1px solid var(--field-border);
     border-radius: 7px;
-    background: var(--surface, #fff);
-    color: var(--text-secondary, #586579);
+    background: var(--field-bg);
+    color: var(--ink);
     font-size: 10px;
     outline: none;
 }
+
+/* ==========================================
+   ACCESSIBILITY UTILITY
+========================================== */
 
 .visually-hidden {
     position: absolute;
@@ -487,7 +590,7 @@
 
 /* ==========================================
    EMPTY AND LOADING STATES
-   ========================================== */
+========================================== */
 
 .proposal-empty {
     display: flex;
@@ -506,24 +609,24 @@
     width: 48px;
     height: 48px;
     border-radius: 13px;
-    background: var(--surface-hover, #f3f5f9);
-    color: var(--text-muted, #8993a2);
+    background: var(--surface-soft);
+    color: var(--muted);
 }
 
 .proposal-empty strong {
-    color: var(--text-primary, #344054);
+    color: var(--ink);
     font-size: 13px;
 }
 
 .proposal-empty p {
     margin: 0;
-    color: var(--text-muted, #8993a2);
+    color: var(--muted);
     font-size: 11px;
 }
 
 /* ==========================================
    RESPONSIVE LAYOUT
-   ========================================== */
+========================================== */
 
 @media (max-width: 900px) {
     .proposal-summary {
@@ -603,4 +706,4 @@
 
 /* ==========================================
    END PROPOSALS STYLING
-   ========================================== */
+========================================== */

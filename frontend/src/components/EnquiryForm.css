@@ -1,11 +1,101 @@
 /* ==========================================
-   ENQUIRY FORM - CLEAN, RESPONSIVE INPUTS
+   ENQUIRY FORM - THEME-AWARE INPUTS
+   Used when creating or editing enquiries.
 ========================================== */
 
-.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-.form-grid label { display: flex; flex-direction: column; gap: 7px; color: #66748b; font-size: 11px; font-weight: 700; }
-.form-grid input, .form-grid select, .form-grid textarea { width: 100%; min-width: 0; }
-.form-grid textarea { min-height: 86px; resize: vertical; line-height: 1.55; }
-.full-width { grid-column: 1 / -1; }
-.form-error { margin: 15px 0 0; padding: 12px 14px; border: 1px solid #f6d9de; border-radius: 11px; color: #bf5265; background: #fff3f5; font-size: 11px; line-height: 1.55; }
-@media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; gap: 13px; }.full-width { grid-column: auto; } }
+/* ==========================================
+   FORM GRID AND FIELD LABELS
+========================================== */
+
+.form-grid {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 16px;
+}
+
+.form-grid label {
+   display: flex;
+   flex-direction: column;
+   gap: 7px;
+   color: var(--ink);
+   font-size: 11px;
+   font-weight: 700;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+   width: 100%;
+   min-width: 0;
+   color: var(--ink);
+   background: var(--field-bg);
+   border: 1px solid var(--field-border);
+   border-radius: 9px;
+   transition:
+      border-color .2s ease,
+      box-shadow .2s ease,
+      background .2s ease;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+   border-color: var(--accent);
+   outline: none;
+   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.form-grid input::placeholder,
+.form-grid textarea::placeholder {
+   color: var(--subtle);
+   opacity: 1;
+}
+
+.form-grid select option {
+   color: var(--ink);
+   background: var(--surface);
+}
+
+.form-grid textarea {
+   min-height: 86px;
+   resize: vertical;
+   line-height: 1.55;
+}
+
+.full-width {
+   grid-column: 1 / -1;
+}
+
+/* ==========================================
+   FORM VALIDATION ERROR
+========================================== */
+
+.form-error {
+   margin: 15px 0 0;
+   padding: 12px 14px;
+   border: 1px solid rgba(195, 76, 88, .25);
+   border-radius: 11px;
+   color: #c85d6b;
+   background: rgba(195, 76, 88, .09);
+   font-size: 11px;
+   line-height: 1.55;
+}
+
+/* ==========================================
+   RESPONSIVE FORM LAYOUT
+========================================== */
+
+@media (max-width: 560px) {
+   .form-grid {
+      grid-template-columns: 1fr;
+      gap: 13px;
+   }
+
+   .full-width {
+      grid-column: auto;
+   }
+}
+
+/* ==========================================
+   END ENQUIRY FORM STYLES
+========================================== */

@@ -1,18 +1,131 @@
 /* ==========================================
-   ENQUIRY TABLE - READABLE RECORD GRID
+   ENQUIRY TABLE - THEME-AWARE RECORD GRID
+   Shared by Dashboard and Enquiries views.
 ========================================== */
 
-.table-wrapper { width: 100%; overflow-x: auto; border-radius: 11px; scrollbar-width: thin; scrollbar-color: #cbd4e4 transparent; }
-.table-wrapper table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; text-align: left; white-space: nowrap; }
-.table-wrapper th { padding: 12px 11px; border-bottom: 1px solid #edf0f5; color: #9aa5b5; background: #fbfcfe; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
-.table-wrapper th:first-child { border-radius: 9px 0 0 0; }.table-wrapper th:last-child { border-radius: 0 9px 0 0; }
-.table-wrapper td { padding: 13px 11px; border-bottom: 1px solid #f0f2f7; color: #68768d; font-size: 11px; }
-.table-wrapper tbody tr:last-child td { border-bottom: 0; }
-.contact-cell { display: flex; align-items: center; gap: 10px; }
-.contact-cell .contact-avatar { width: 34px; height: 34px; border-radius: 11px; }
-.contact-cell strong, .contact-cell small { display: block; }
-.contact-cell strong { margin-bottom: 3px; color: #2c3a52; font-size: 11px; font-weight: 750; }
-.contact-cell small { color: #97a1b1; font-size: 10px; }
-.clickable-row { cursor: pointer; outline: none; transition: background .18s ease; }
-.table-wrapper tbody tr:hover, .table-wrapper tbody tr:focus-visible { background: #f5f7ff; }
-.table-wrapper .status-badge { padding: 6px 9px; font-size: 9px; }
+/* ==========================================
+   TABLE CONTAINER
+========================================== */
+
+.table-wrapper {
+   width: 100%;
+   overflow-x: auto;
+   border-radius: 11px;
+   scrollbar-width: thin;
+   scrollbar-color: var(--line-strong) transparent;
+}
+
+.table-wrapper table {
+   width: 100%;
+   min-width: 560px;
+   border-collapse: separate;
+   border-spacing: 0;
+   text-align: left;
+   white-space: nowrap;
+}
+
+/* ==========================================
+   TABLE HEADINGS
+========================================== */
+
+.table-wrapper th {
+   padding: 12px 11px;
+   border-bottom: 1px solid var(--line);
+   color: var(--subtle);
+   background: var(--surface-soft);
+   font-size: 9px;
+   font-weight: 800;
+   letter-spacing: 1px;
+}
+
+.table-wrapper th:first-child {
+   border-radius: 9px 0 0 0;
+}
+
+.table-wrapper th:last-child {
+   border-radius: 0 9px 0 0;
+}
+
+/* ==========================================
+   TABLE RECORDS
+========================================== */
+
+.table-wrapper td {
+   padding: 13px 11px;
+   border-bottom: 1px solid var(--line);
+   color: var(--muted);
+   font-size: 11px;
+   transition: background .18s ease;
+}
+
+.table-wrapper tbody tr:last-child td {
+   border-bottom: 0;
+}
+
+/* ==========================================
+   CONTACT IDENTITY
+========================================== */
+
+.contact-cell {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.contact-cell .contact-avatar {
+   width: 34px;
+   height: 34px;
+   border-radius: 11px;
+}
+
+.contact-cell strong,
+.contact-cell small {
+   display: block;
+}
+
+.contact-cell strong {
+   margin-bottom: 3px;
+   color: var(--ink);
+   font-size: 11px;
+   font-weight: 750;
+}
+
+.contact-cell small {
+   color: var(--muted);
+   font-size: 10px;
+}
+
+/* ==========================================
+   CLICKABLE TABLE ROWS
+   Preserve mouse and keyboard interaction.
+========================================== */
+
+.clickable-row {
+   cursor: pointer;
+   outline: none;
+   transition: background .18s ease;
+}
+
+.table-wrapper tbody tr:hover,
+.table-wrapper tbody tr:focus-visible {
+   background: var(--surface-hover);
+}
+
+.table-wrapper tbody tr:focus-visible {
+   outline: 2px solid var(--accent);
+   outline-offset: -2px;
+}
+
+/* ==========================================
+   STATUS INDICATORS
+   Retain the existing semantic status styling.
+========================================== */
+
+.table-wrapper .status-badge {
+   padding: 6px 9px;
+   font-size: 9px;
+}
+
+/* ==========================================
+   END ENQUIRY TABLE STYLES
+========================================== */

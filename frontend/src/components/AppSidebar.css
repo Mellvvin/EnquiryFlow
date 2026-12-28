@@ -1,5 +1,6 @@
 /* ==========================================
-   APP SIDEBAR - DARK PREMIUM NAVIGATION
+   APP SIDEBAR
+   Responsive workspace navigation.
 ========================================== */
 
 .sidebar {
@@ -16,10 +17,24 @@
   overflow-y: auto;
   color: #e9efff;
   background:
-    radial-gradient(circle at 0% 0%, rgba(83, 111, 240, .23), transparent 34%),
-    linear-gradient(165deg, #14213b 0%, #101a30 58%, #10192d 100%);
-  box-shadow: 12px 0 40px rgba(17, 29, 53, .08);
+    radial-gradient(circle at 0% 0%, rgba(83, 111, 240, .19), transparent 34%),
+    linear-gradient(165deg, #172238 0%, var(--sidebar-bg) 100%);
+  border-right: 1px solid rgba(255, 255, 255, .045);
+  box-shadow: 8px 0 28px rgba(17, 29, 53, .045);
+  transition: background .22s ease, border-color .22s ease;
 }
+
+:root[data-theme="dark"] .sidebar {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(83, 111, 240, .13), transparent 34%),
+    linear-gradient(165deg, #10131c 0%, #090d16 100%);
+  border-right-color: rgba(255, 255, 255, .055);
+  box-shadow: 8px 0 28px rgba(0, 0, 0, .12);
+}
+
+/* ==========================================
+   BRAND IDENTITY
+========================================== */
 
 .brand {
   display: flex;
@@ -27,25 +42,31 @@
   gap: 12px;
   padding: 3px 9px 31px;
 }
+
 .brand-icon {
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 13px;
   color: white;
   background: linear-gradient(145deg, #6d88ff, #5161df 58%, #775fe7);
-  box-shadow: 0 8px 22px rgba(76, 94, 223, .35), inset 0 1px 0 rgba(255,255,255,.25);
+  box-shadow: 0 6px 17px rgba(76, 94, 223, .25);
   font: 800 22px "Manrope", sans-serif;
 }
-.brand-icon span { transform: translateY(-1px); }
+
+.brand-icon span {
+  transform: translateY(-1px);
+}
+
 .brand-copy strong {
   display: block;
   color: #fff;
   font: 800 17px "Manrope", sans-serif;
   letter-spacing: -.55px;
 }
+
 .brand-copy small {
   display: block;
   margin-top: 3px;
@@ -55,6 +76,10 @@
   letter-spacing: 1.7px;
 }
 
+/* ==========================================
+   NAVIGATION
+========================================== */
+
 .workspace-label {
   margin: 8px 11px 11px;
   color: #7888a7;
@@ -63,7 +88,11 @@
   letter-spacing: 1.7px;
 }
 
-.navigation { display: grid; gap: 6px; }
+.navigation {
+  display: grid;
+  gap: 6px;
+}
+
 .nav-link {
   position: relative;
   width: 100%;
@@ -73,8 +102,8 @@
   gap: 13px;
   padding: 0 12px;
   border: 1px solid transparent;
-  border-radius: 12px;
-  color: #a9b6ce;
+  border-radius: 10px;
+  color: var(--sidebar-text);
   background: transparent;
   text-align: left;
   font-size: 12px;
@@ -82,17 +111,20 @@
   cursor: pointer;
   transition: color .2s ease, background .2s ease, transform .2s ease, border-color .2s ease;
 }
+
 .nav-link:hover {
   color: #fff;
-  background: rgba(255,255,255,.075);
+  background: rgba(255, 255, 255, .065);
   transform: translateX(2px);
 }
+
 .nav-link.active {
   color: #fff;
-  border-color: rgba(137, 157, 255, .2);
-  background: linear-gradient(100deg, rgba(87, 111, 239, .28), rgba(89, 112, 229, .10));
-  box-shadow: inset 3px 0 0 #8297ff, 0 7px 20px rgba(4, 11, 28, .12);
+  border-color: rgba(137, 157, 255, .18);
+  background: linear-gradient(100deg, rgba(87, 111, 239, .24), rgba(89, 112, 229, .08));
+  box-shadow: inset 3px 0 0 #8297ff;
 }
+
 .nav-icon {
   width: 22px;
   display: grid;
@@ -100,22 +132,42 @@
   color: #8295bc;
   transition: color .2s ease, transform .2s ease;
 }
-.nav-link.active .nav-icon, .nav-link:hover .nav-icon { color: #aebdff; }
-.nav-link.active .nav-icon { transform: scale(1.06); }
-.nav-label { min-width: 0; }
+
+.nav-link.active .nav-icon,
+.nav-link:hover .nav-icon {
+  color: #aebdff;
+}
+
+.nav-link.active .nav-icon {
+  transform: scale(1.06);
+}
+
+.nav-label {
+  min-width: 0;
+}
+
 .nav-count {
   min-width: 25px;
   margin-left: auto;
   padding: 4px 7px;
-  border: 1px solid rgba(255,255,255,.08);
+  border: 1px solid rgba(255, 255, 255, .08);
   border-radius: 20px;
   color: #dbe4ff;
-  background: rgba(255,255,255,.09);
+  background: rgba(255, 255, 255, .09);
   text-align: center;
   font-size: 10px;
   font-weight: 700;
 }
-.sidebar-bottom { margin-top: auto; padding-top: 26px; }
+
+/* ==========================================
+   SIDEBAR FOOTER AND DEMO PROFILE
+========================================== */
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 26px;
+}
+
 .profile {
   position: relative;
   display: flex;
@@ -123,27 +175,56 @@
   gap: 10px;
   margin: 24px 2px 0;
   padding: 17px 9px 4px;
-  border-top: 1px solid rgba(255,255,255,.1);
+  border-top: 1px solid rgba(255, 255, 255, .1);
 }
-.profile-avatar, .top-avatar {
+
+.profile-avatar,
+.top-avatar {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  border-radius: 13px;
+  border-radius: 12px;
   color: #fff;
   background: linear-gradient(145deg, #30b7c9, #5974e9);
   font-size: 11px;
   font-weight: 800;
-  box-shadow: 0 5px 15px rgba(36, 159, 190, .2);
+  box-shadow: 0 4px 12px rgba(36, 159, 190, .16);
 }
-.profile-avatar { width: 37px; height: 37px; }
-.profile-copy { min-width: 0; }
-.profile-copy strong { display: block; color: #edf2ff; font-size: 11px; }
-.profile-copy small { display: block; margin-top: 4px; color: #8291ad; font-size: 10px; }
+
+.profile-avatar {
+  width: 37px;
+  height: 37px;
+}
+
+.profile-copy {
+  min-width: 0;
+}
+
+.profile-copy strong {
+  display: block;
+  color: #edf2ff;
+  font-size: 11px;
+}
+
+.profile-copy small {
+  display: block;
+  margin-top: 4px;
+  color: var(--sidebar-muted);
+  font-size: 10px;
+}
+
 .profile-presence {
-  width: 7px; height: 7px; margin-left: auto; border-radius: 50%;
-  background: #35d49a; box-shadow: 0 0 0 4px rgba(53,212,154,.1);
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #35d49a;
+  box-shadow: 0 0 0 4px rgba(53, 212, 154, .1);
 }
+
+/* ==========================================
+   MOBILE NAVIGATION DRAWER
+========================================== */
 
 @media (max-width: 900px) {
   .sidebar {
@@ -155,8 +236,11 @@
     flex-basis: auto;
     padding: 25px 17px 18px;
     transform: translateX(-105%);
-    transition: transform .32s cubic-bezier(.2,.8,.2,1);
+    transition: transform .32s cubic-bezier(.2, .8, .2, 1), background .22s ease;
     box-shadow: 24px 0 60px rgba(7, 16, 34, .28);
   }
-  .sidebar.sidebar-open { transform: translateX(0); }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
 }

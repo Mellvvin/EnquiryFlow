@@ -1,72 +1,234 @@
 /* ==========================================
    ENQUIRYFLOW DESIGN SYSTEM
-   Global typography, color tokens and reset.
+   Global typography, design tokens and reset.
+   Light and dark themes are controlled by
+   the data-theme attribute on the HTML root.
 ========================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
+/* ==========================================
+   LIGHT THEME
+========================================== */
+
 :root {
   font-family: "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #18243a;
-  background: #f4f6fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --ink: #18243a;
-  --muted: #748198;
-  --subtle: #9aa5b7;
-  --line: #e8edf5;
+  color-scheme: light;
+
+  --ink: #17181c;
+  --muted: #737782;
+  --subtle: #969ba5;
+
+  --canvas: #fafafa;
   --surface: #ffffff;
-  --canvas: #f4f6fb;
+  --surface-raised: #ffffff;
+  --surface-soft: #f5f5f6;
+  --surface-hover: #f1f2f4;
+
+  --line: #e9e9eb;
+  --line-strong: #dcdde1;
+
+  --field-bg: #fbfbfc;
+  --field-border: #e2e3e7;
+
+  --accent: #526ff0;
+  --accent-hover: #405bd8;
+  --accent-soft: #eef1ff;
+  --accent-ink: #405bd8;
+  --focus-ring: rgba(82, 111, 240, 0.22);
+
   --navy: #111d35;
   --navy-soft: #1a2b4a;
-  --blue: #526ff0;
-  --blue-dark: #3e59d8;
+  --sidebar-bg: #111a2c;
+  --sidebar-text: #a9b6ce;
+  --sidebar-muted: #8291ad;
+
   --cyan: #25b8c8;
   --violet: #8768ed;
   --green: #18a879;
-  --amber: #e49a37;
-  --red: #e56c78;
-  --shadow-sm: 0 5px 18px rgba(25, 42, 75, 0.05);
-  --shadow-md: 0 14px 38px rgba(25, 42, 75, 0.09);
-  --shadow-lg: 0 24px 70px rgba(17, 29, 53, 0.16);
+  --amber: #d9912d;
+  --red: #df6574;
+
+  --status-new-bg: #edf1ff;
+  --status-new-text: #4866d7;
+  --status-contacted-bg: #f2edff;
+  --status-contacted-text: #7957c8;
+  --status-qualified-bg: #e7f8f1;
+  --status-qualified-text: #128b67;
+  --status-proposal-bg: #fff4e4;
+  --status-proposal-text: #a96d1c;
+  --status-converted-bg: #e3f7ef;
+  --status-converted-text: #13845f;
+
+  --modal-backdrop: rgba(12, 18, 30, 0.58);
+
+  --shadow-sm: 0 4px 16px rgba(20, 24, 35, 0.035);
+  --shadow-md: 0 12px 32px rgba(20, 24, 35, 0.065);
+  --shadow-lg: 0 24px 70px rgba(12, 18, 30, 0.16);
+
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
+
+  color: var(--ink);
+  background: var(--canvas);
 }
 
-* { box-sizing: border-box; }
+/* ==========================================
+   DARK THEME
+========================================== */
+
+/* ==========================================
+   DARK THEME
+   Calm, neutral surfaces with restrained
+   contrast and the existing indigo accent.
+========================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Text hierarchy */
+  --ink: #ededf0;
+  --muted: #a0a2ad;
+  --subtle: #777b87;
+
+  /* Workspace surfaces */
+  --canvas: #0a0a0b;
+  --surface: #111113;
+  --surface-raised: #1c1c1f;
+  --surface-soft: #191a1e;
+  --surface-hover: #24252a;
+
+  /* Borders and form controls */
+  --line: #292a2e;
+  --line-strong: #383a40;
+
+  --field-bg: #17181d;
+  --field-border: #34363d;
+
+  /* Brand accent */
+  --accent: #8998ff;
+  --accent-hover: #a3adff;
+  --accent-soft: rgba(113, 130, 255, 0.14);
+  --accent-ink: #aab4ff;
+  --focus-ring: rgba(137, 152, 255, 0.25);
+
+  /* Sidebar */
+  --sidebar-bg: #090d16;
+  --sidebar-text: #b5bfd3;
+  --sidebar-muted: #7e8ba5;
+
+  /* Semantic colours */
+  --cyan: #49c7d4;
+  --violet: #a18af5;
+  --green: #42c99a;
+  --amber: #e7ad58;
+  --red: #f0808b;
+
+  /* Enquiry status colours */
+  --status-new-bg: rgba(93, 117, 231, 0.16);
+  --status-new-text: #a6b5ff;
+
+  --status-contacted-bg: rgba(151, 112, 221, 0.16);
+  --status-contacted-text: #c4aaff;
+
+  --status-qualified-bg: rgba(37, 174, 128, 0.15);
+  --status-qualified-text: #6cdbb0;
+
+  --status-proposal-bg: rgba(210, 148, 57, 0.15);
+  --status-proposal-text: #f0bd73;
+
+  --status-converted-bg: rgba(37, 174, 128, 0.15);
+  --status-converted-text: #6cdbb0;
+
+  /* Modal backdrop and elevation */
+  --modal-backdrop: rgba(0, 0, 0, 0.72);
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+/* ==========================================
+   GLOBAL RESET AND BASE STYLES
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
 
 html {
   min-width: 320px;
   min-height: 100%;
   scroll-behavior: auto;
   scrollbar-gutter: stable;
+  background: var(--canvas);
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  color: var(--ink);
   background:
-    radial-gradient(ellipse at 78% -12%, rgba(112, 135, 255, 0.09), transparent 34%),
+    radial-gradient(ellipse at 78% -12%,
+      rgba(112, 135, 255, 0.055),
+      transparent 34%),
+    var(--canvas);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 78% -12%,
+      rgba(105, 119, 230, 0.075),
+      transparent 34%),
     var(--canvas);
 }
 
-body, button, input, select, textarea { font-family: inherit; }
-button { font: inherit; }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid rgba(82, 111, 240, 0.24);
+body,
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
-::selection { background: rgba(82, 111, 240, 0.18); }
 
-#root { min-height: 100vh; }
+::selection {
+  color: var(--ink);
+  background: rgba(82, 111, 240, 0.2);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==========================================
+   ACCESSIBILITY: REDUCED MOTION
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

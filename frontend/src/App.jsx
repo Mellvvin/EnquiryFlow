@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+// React hooks used for application state, rendering and
+// applying visual preferences before the browser paints.
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import "./App.css";
 
 // ==========================================
@@ -18,6 +26,8 @@ import ProposalsView from "./components/ProposalsView";
 import EnquiryDetails from "./components/EnquiryDetails";
 import EnquiryForm from "./components/EnquiryForm";
 import Icon from "./components/Icon";
+// Branded application startup screen.
+import SplashScreen from "./components/SplashScreen";
 
 // ==========================================
 // APPLICATION CONFIGURATION
@@ -80,6 +90,25 @@ function App() {
 
   const [form, setForm] = useState(EMPTY_FORM);
 
+    // ----------------------------------------
+  // APPLICATION THEME
+  // Restore the saved theme before the first
+  // render so the splash screen and workspace
+  // never briefly display the wrong theme.
+  // ----------------------------------------
+
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("enquiryflow_theme");
+
+    const initialTheme = savedTheme === "dark" ? "dark" : "light";
+
+    // Apply the theme immediately, before the first paint.
+    document.documentElement.dataset.theme = initialTheme;
+    document.documentElement.style.colorScheme = initialTheme;
+
+    return initialTheme;
+  });
+
   // ----------------------------------------
   // LOAD ENQUIRIES
   // ----------------------------------------
@@ -117,6 +146,19 @@ function App() {
   useEffect(() => {
     localStorage.setItem("enquiryflow_active_view", activeView);
   }, [activeView]);
+
+    // ----------------------------------------
+  // APPLY AND PERSIST APPLICATION THEME
+  // useLayoutEffect applies changes before the
+  // browser paints, avoiding a visible theme flash.
+  // ----------------------------------------
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+
+    localStorage.setItem("enquiryflow_theme", theme);
+  }, [theme]);
 
   // ----------------------------------------
   // SEARCH AND FILTER
@@ -380,6 +422,8 @@ function App() {
 
   return (
     <div className="app-layout">
+      {/* Brief branded introduction on application startup. */}
+      <SplashScreen />
       <AppSidebar
         activeView={activeView}
         enquiryCount={enquiries.length}
@@ -397,10 +441,17 @@ function App() {
       )}
 
       <main className="main-content" ref={mainContentRef}>
-        <AppHeader
-          activeView={activeView}
-          onMenuClick={() => setMobileNavOpen(true)}
-        />
+
+       <AppHeader
+  activeView={activeView}
+  onMenuClick={() => setMobileNavOpen(true)}
+  theme={theme}
+  onToggleTheme={() =>
+    setTheme((currentTheme) =>
+      currentTheme === "dark" ? "light" : "dark"
+    )
+  }
+/>
 
         {/* Backend loading state */}
         {loading && (
