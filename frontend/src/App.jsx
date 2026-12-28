@@ -28,6 +28,8 @@ import EnquiryForm from "./components/EnquiryForm";
 import Icon from "./components/Icon";
 // Branded application startup screen.
 import SplashScreen from "./components/SplashScreen";
+// Workspace configuration and appearance preferences.
+import SettingsView from "./components/SettingsView";
 
 // ==========================================
 // APPLICATION CONFIGURATION
@@ -551,17 +553,37 @@ function App() {
           />
         )}
 
-        {/* Other workspace modules still under development */}
-        {/* the placeholder exclusion or the existing placeholder condition */}
+                {/* ==========================================
+            SETTINGS VIEW
+            Workspace profile and appearance settings.
+            Theme changes update the shared application
+            theme and are persisted by the existing
+            application theme effect.
+        ========================================== */}
+
+        {!loading && !apiError && activeView === "Settings" && (
+          <SettingsView
+            theme={theme}
+            onThemeChange={setTheme}
+          />
+        )}
+
+        {/* ==========================================
+            FUTURE WORKSPACE MODULES
+            Only show the placeholder for modules
+            that have not yet been implemented.
+        ========================================== */}
+
         {!loading && !apiError &&
           ![
-              "Dashboard",
-              "Enquiries",
-              "Lead Pipeline",
-              "Follow-up Tasks",
-              "Appointments",
-              "Proposals",
-            ].includes(activeView) && (
+            "Dashboard",
+            "Enquiries",
+            "Lead Pipeline",
+            "Follow-up Tasks",
+            "Appointments",
+            "Proposals",
+            "Settings",
+          ].includes(activeView) && (
             <section className="page-placeholder">
               <h2>{activeView}</h2>
               <p>
